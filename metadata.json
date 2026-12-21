@@ -1,0 +1,8 @@
+{
+  "name": "Queenaell Bakery (QueenEats Bakery)",
+  "description": "Artisanal Patisserie & Solo Raya Delivery in Manang, Grogol, Sukoharjo — Butter Croissant, Toast, Cake, Cookies, Dessert & Specialty Beverages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Book — Queenaell Bakery (QueenEats Bakery)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FAF5EE;
+      --pastry: #2B1B12;
+      --cocoa: #4E372A;
+      --caramel: #C87D32;
+      --caramel-deep: #A46120;
+      --sage: #2F6F4E;
+      --sand: #F1E6D6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--pastry);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 245, 238, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(43, 27, 18, 0.12);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(43, 27, 18, 0.15);
+      background: #fff;
+      color: var(--pastry);
+    }
+    .btn-primary {
+      background: var(--caramel);
+      border-color: var(--caramel);
+      color: var(--cream);
+    }
+    .btn-primary:hover { background: var(--caramel-deep); }
+    .container {
+      max-width: 920px;
+      margin: 32px auto 64px;
+      padding: 0 20px;
+    }
+    .cover {
+      background: #fff;
+      border: 1px solid rgba(43, 27, 18, 0.12);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 16px 36px -14px rgba(43, 27, 18, 0.14);
+      margin-bottom: 24px;
+    }
+    .kicker {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--caramel-deep);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+      margin: 12px 0 10px;
+    }
+    .subtitle {
+      color: var(--cocoa);
+      font-size: 15px;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid rgba(43, 27, 18, 0.12);
+      border-radius: 20px;
+      padding: 26px 28px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 22px;
+      margin: 0 0 12px;
+      color: var(--pastry);
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 18px 0 6px;
+      color: var(--caramel-deep);
+    }
+    p { margin: 0 0 10px; font-size: 14px; color: var(--cocoa); }
+    ul, ol { margin: 8px 0 12px 20px; padding: 0; font-size: 14px; color: var(--cocoa); }
+    li { margin-bottom: 6px; }
+    strong { color: var(--pastry); }
+    code {
+      background: var(--sand);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--pastry);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(43, 27, 18, 0.1);
+    }
+    th {
+      background: var(--cream);
+      font-weight: 800;
+      color: var(--pastry);
+    }
+    .note {
+      background: var(--cream);
+      border: 1px solid rgba(43, 27, 18, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--pastry);
+      margin-top: 12px;
+    }
+    @media print {
+      .topbar { display: none; }
+      body { background: #fff; }
+      .container { margin: 0; max-width: 100%; padding: 0; }
+      .cover, .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Manual Book &mdash; Queenaell Bakery</div>
+    <div class="actions">
+      <a href="/queenaell-bakery.html" class="btn">Buka File Website</a>
+      <button type="button" onclick="window.print()" class="btn btn-primary">Cetak / Simpan PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cover">
+      <span class="kicker">Manual Book Resmi</span>
+      <h1>Panduan Penggunaan &amp; Pengelolaan Website Queenaell Bakery</h1>
+      <p class="subtitle">
+        Dokumentasi lengkap fitur pelanggan, alur pemesanan WhatsApp, kalkulator ongkir Solo Raya, pemasangan ke Google Sites, dan panduan pembaruan konten untuk <strong>Queenaell Bakery (QueenEats Bakery)</strong> &mdash; Manang, Grogol, Sukoharjo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Bab 1. Gambaran Umum &amp; File Website</h2>
+      <p>
+        Website <strong>Queenaell Bakery</strong> dibangun dengan format 6 halaman geser horizontal (<em>Home</em>, <em>About Us</em>, <em>Product</em>, <em>Services</em>, <em>Artikel</em>, dan <em>Contact Us</em>) yang dapat diakses lancar di desktop maupun ponsel.
+      </p>
+      <ul>
+        <li><strong>File HTML Tunggal:</strong> <code>queenaell-bakery.html</code> berisi seluruh tampilan, 15 foto makanan asli, video showcase Home, keranjang belanja, dan integrasi WhatsApp tanpa ketergantungan file eksternal.</li>
+        <li><strong>Kontak Admin Terhubung:</strong> WhatsApp <code>0857-4277-9507</code> (<code>6285742779507</code>).</li>
+        <li><strong>Instagram Resmi:</strong> <code>@queen_eatss</code> dan <code>@bakes.queenaell</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Bab 2. Struktur Navigasi &amp; Header</h2>
+      <ol>
+        <li><strong>Strip Promo Berjalan:</strong> Menampilkan 3 pesan promo/informasi yang berganti otomatis tiap 5,5 detik. Klik teks promo untuk langsung menuju halaman <em>Services</em>.</li>
+        <li><strong>Navigasi Utama:</strong> Logo untuk kembali ke <em>Home</em>, 6 tombol halaman, kolom pencarian menu cepat, tombol WhatsApp, dan tombol <strong>Keranjang</strong> dengan penghitung jumlah &amp; subtotal otomatis.</li>
+        <li><strong>Sub-Navigasi &amp; Menu Cepat:</strong> Menyediakan tab halaman untuk ponsel serta tombol pintas ke kategori <em>Croissant &amp; Pastry</em>, <em>Garlic Toast</em>, <em>Cake &amp; Tart</em>, dan <em>Beverages</em>.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Bab 3. Fungsi Tiap Halaman</h2>
+      <h3>1. Halaman Home</h3>
+      <p>Menampilkan judul utama yang menyatu halus (<em>smooth feather blend</em>) dengan video showcase dapur Queenaell Bakery (dilengkapi tombol jeda/putar), tombol pintas katalog &amp; ongkir, 3 pilar keunggulan, dan 4 <strong>Menu Favorit Hari Ini</strong>.</p>
+
+      <h3>2. Halaman About Us</h3>
+      <p>Memuat profil dapur di Manang, Grogol, Sukoharjo, ringkasan 15 varian menu di 6 kategori, serta informasi kontak dan Instagram.</p>
+
+      <h3>3. Halaman Product (Katalog Menu)</h3>
+      <p>Menampilkan seluruh <strong>15 menu dengan foto makanan asli</strong> yang dapat disaring berdasarkan kategori maupun kata kunci pencarian:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Kategori</th>
+            <th>Daftar Menu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pastry &amp; Croissant</strong></td>
+            <td>Butter Croissant, Pain au Chocolat, Cromboloni Pistachio Choco</td>
+          </tr>
+          <tr>
+            <td><strong>Bread &amp; Toast</strong></td>
+            <td>Garlic Cheese Toast, Japanese Milk Bun (Isi 4)</td>
+          </tr>
+          <tr>
+            <td><strong>Cakes &amp; Tarts</strong></td>
+            <td>Black Forest Slice, Burnt Basque Cheesecake</td>
+          </tr>
+          <tr>
+            <td><strong>Cookies &amp; Biscuits</strong></td>
+            <td>Choco Chunk Cookies (3 pcs), Almond Butter Biscotti (6 pcs)</td>
+          </tr>
+          <tr>
+            <td><strong>Pudding &amp; Donuts</strong></td>
+            <td>Glazed Caramel Donuts (2 pcs), Pumpkin Pudding &amp; Coconut Vla, Tiramisu Dessert Cup</td>
+          </tr>
+          <tr>
+            <td><strong>Specialty Beverages</strong></td>
+            <td>Avocado Mint Cold Brew Shake, Matcha Latte, Caramel Sea Salt Latte (Iced)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4. Halaman Services &amp; Kalkulator Ongkir</h3>
+      <p>Membantu pelanggan menghitung estimasi ongkos kirim di wilayah Solo Raya. Belanja dengan subtotal <strong>&ge; Rp 150.000</strong> otomatis memperoleh <strong>potongan ongkir Rp 3.000</strong>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Zona Pengiriman Solo Raya</th>
+            <th>Tarif Reguler</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Grogol / Manang / Babad (Sekitar Dapur)</td><td>Rp 3.000</td></tr>
+          <tr><td>Sukoharjo Kota &amp; Sekitarnya</td><td>Rp 6.000</td></tr>
+          <tr><td>Solo Kota (Surakarta)</td><td>Rp 8.000</td></tr>
+          <tr><td>Karanganyar / Colomadu / Palur</td><td>Rp 12.000</td></tr>
+          <tr><td>Boyolali / Klaten (Area Terjangkau)</td><td>Rp 15.000</td></tr>
+          <tr><td>Ambil Langsung / Pickup di Dapur</td><td>Gratis (Rp 0)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>5. Halaman Artikel</h3>
+      <p>Edukasi mengenai laminasi dingin, proses fermentasi (<em>proofing</em>), pemanggangan bertahap, serta tips menghangatkan ulang pastry agar tetap renyah.</p>
+
+      <h3>6. Halaman Contact Us</h3>
+      <p>Formulir pesan &amp; pertanyaan terstruktur yang langsung terhubung ke WhatsApp admin, lengkap dengan unggah foto pratinjau untuk komplain atau referensi hampers, peta area Manang/Grogol/Sukoharjo, dan jam operasional.</p>
+    </section>
+
+    <section class="card">
+      <h2>Bab 4. Alur Pemesanan Pelanggan (Keranjang &rarr; WhatsApp)</h2>
+      <ol>
+        <li>Klik tombol <strong>+ Tambah</strong> pada kartu menu di halaman <em>Home</em> atau <em>Product</em> (gunakan <strong>- / +</strong> untuk mengatur jumlah).</li>
+        <li>Buka laci <strong>Keranjang</strong> melalui tombol di header atau tombol melayang di pojok kanan bawah.</li>
+        <li>Pilih <strong>Area Solo Raya</strong>, pilih <strong>Metode Bayar</strong> (<em>QRIS, BRI/BRImo, Mandiri/Livin&apos;, DANA, GoPay, ShopeePay, SakuKu</em>), lalu isi <strong>Nama Pemesan</strong> dan <strong>Alamat / Catatan</strong>.</li>
+        <li>Klik <strong>Checkout ke WhatsApp &rarr;</strong>. Rincian item, subtotal, ongkir, dan total perkiraan otomatis tertulis rapi di chat WhatsApp menuju <code>0857-4277-9507</code>.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Bab 5. Cara Memasang ke Google Sites (Full-Page Embed)</h2>
+      <ol>
+        <li>Buka link file <code>queenaell-bakery.html</code> lalu simpan ke komputer (<code>Ctrl + S</code>).</li>
+        <li>Buka file tersebut menggunakan teks editor (Notepad / VS Code) dan salin seluruh isinya (<code>Ctrl + A</code> lalu <code>Ctrl + C</code>).</li>
+        <li>Masuk ke editor <strong>Google Sites</strong> Anda, pilih halaman <em>Full-Page Embed</em>, lalu klik <strong>Insert &rarr; Embed &rarr; Embed Code</strong>.</li>
+        <li>Tempelkan seluruh kode HTML, klik <strong>Next &rarr; Insert</strong>, tarik bingkai agar memenuhi halaman, lalu klik <strong>Publish</strong>.</li>
+      </ol>
+      <div class="note">
+        <strong>Tips Pembaruan Konten:</strong> Untuk mengubah harga, menu, nomor WA, atau zona ongkir di file <code>queenaell-bakery.html</code>, cari bagian <code>MENU_ITEMS</code>, <code>WA_PHONE</code>, <code>PROMO_MESSAGES</code>, atau <code>SOLO_RAYA_ZONES</code> di dalam tag <code>&lt;script&gt;</code> bagian bawah file.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
