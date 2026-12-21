@@ -1,0 +1,1027 @@
+!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queenaell Bakery — Freshly Baked Every Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #FDF9F3;
+            --bg-card: #FFFFFF;
+            --primary-brown: #5C3A21;
+            --accent-gold: #D48C46;
+            --accent-hover: #B87330;
+            --soft-beige: #F4EAE0;
+            --text-dark: #2C1E16;
+            --text-muted: #6E5D53;
+            --border-color: #E8DCD0;
+            --shadow: 0 10px 25px rgba(92, 58, 33, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--primary-brown);
+            color: #FDF9F3;
+            font-size: 0.85rem;
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar a {
+            color: #F4EAE0;
+            text-decoration: none;
+        }
+
+        /* Navbar */
+        header {
+            background-color: rgba(253, 249, 243, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-brown);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        .cart-btn {
+            background-color: var(--primary-brown);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .cart-btn:hover {
+            background-color: var(--accent-gold);
+        }
+
+        .cart-badge {
+            background-color: var(--accent-gold);
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 7px;
+            border-radius: 50%;
+        }
+
+        .cart-btn:hover .cart-badge {
+            background-color: var(--primary-brown);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+            background: linear-gradient(135deg, #FDF9F3 0%, #F4EAE0 100%);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: rgba(212, 140, 70, 0.15);
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            color: var(--primary-brown);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            max-width: 540px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-brown);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1.5px solid var(--primary-brown);
+            color: var(--primary-brown);
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-brown);
+            color: white;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Section Common */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.3rem;
+            color: var(--primary-brown);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* About Us */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-content h3 {
+            font-size: 1.9rem;
+            color: var(--primary-brown);
+            margin-bottom: 16px;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            background: var(--soft-beige);
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--primary-brown);
+            font-size: 0.9rem;
+        }
+
+        /* Product Catalog */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-brown);
+            color: white;
+            border-color: var(--primary-brown);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-cat {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            color: var(--primary-brown);
+            margin-bottom: 8px;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .product-price {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-brown);
+        }
+
+        .add-cart-btn {
+            background: var(--soft-beige);
+            color: var(--primary-brown);
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .add-cart-btn:hover {
+            background: var(--primary-brown);
+            color: white;
+        }
+
+        /* Services */
+        .services-section {
+            background-color: var(--soft-beige);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 14px;
+        }
+
+        .service-card h3 {
+            color: var(--primary-brown);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* Articles */
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .article-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .article-body {
+            padding: 22px;
+        }
+
+        .article-date {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .article-body h3 {
+            font-size: 1.2rem;
+            color: var(--primary-brown);
+            margin: 8px 0 10px;
+        }
+
+        .article-body p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-brown);
+            color: #F4EAE0;
+            padding: 60px 5% 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        .footer-col p, .footer-col li {
+            font-size: 0.9rem;
+            color: #E0D3C5;
+            margin-bottom: 10px;
+            list-style: none;
+        }
+
+        .footer-col a {
+            color: #E0D3C5;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #CBBBA9;
+        }
+
+        /* Cart Sidebar Drawer */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            z-index: 200;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: white;
+            z-index: 201;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.35s ease;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-overlay.open {
+            display: block;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-cream);
+        }
+
+        .cart-header h3 {
+            color: var(--primary-brown);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-brown);
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-item-info h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--primary-brown);
+        }
+
+        .cart-item-info span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-cream);
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-cream);
+        }
+
+        .subtotal-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-brown);
+            margin-bottom: 14px;
+        }
+
+        .checkout-wa-btn {
+            width: 100%;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkout-wa-btn:hover {
+            background-color: #1EBE5D;
+        }
+
+        @media (max-width: 900px) {
+            .hero, .about-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        <div>✨ Freshly Baked Daily in Sukoharjo & Delivery Area Solo Raya</div>
+        <div>📧 <a href="mailto:queenaell2@gmail.com">queenaell2@gmail.com</a> | 📞 +62 857-4277-9507</div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="#home" class="logo">Queenaell<span>.</span></a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#products">Product</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#artikel">Artikel</a></li>
+            </ul>
+        </nav>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 Keranjang <span class="cart-badge" id="cart-count">0</span>
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <span class="hero-tag">Artisan Bakery & Modern Café</span>
+            <h1>Kelezatan Hangat & Autentik di Setiap Gigitan</h1>
+            <p>Menyajikan kelezatan kuliner lokal dan internasional dengan bahan berkualitas tinggi serta cita rasa autentik. Temukan roti, pastry, kue tart segar, dan teman minum kopi terbaik Anda setiap hari.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-primary">Lihat Menu & Pesan</a>
+                <a href="#about" class="btn-outline">Tentang Queenaell</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80" alt="Queenaell Bakery Assortment">
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80" alt="Proses Pembuatan Roti Queenaell">
+            </div>
+            <div class="about-content">
+                <span class="hero-tag">About Us</span>
+                <h3>Kehangatan Sajian Rumahan dengan Sentuhan Kafe Modern</h3>
+                <p><strong>Queenaell Bakery</strong> hadir di Sukoharjo sebagai destinasi kuliner yang memadukan teknik pembuatan <em>pastry</em> klasik dan cita rasa favorit masyarakat masa kini.</p>
+                <p>Setiap roti, donat, kue sus Prancis, hingga kue tart buah dibuat menggunakan bahan-bahan pilihan tanpa pengawet berlebih untuk menjaga kelembutan tekstur dan kesegaran rasa.</p>
+                <div class="about-features">
+                    <div class="feature-item">🥖 Bahan Berkualitas Tinggi</div>
+                    <div class="feature-item">🧁 Dipanggang Segar Setiap Hari</div>
+                    <div class="feature-item">🚚 Layanan Antar Solo Raya</div>
+                    <div class="feature-item">💳 Pembayaran QRIS & E-Wallet</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="section-header">
+            <h2>Menu & Katalog Produk</h2>
+            <p>Pilih sajian favorit Anda dan masukkan ke keranjang untuk pemesanan cepat via WhatsApp.</p>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterProducts('all', this)">Semua Menu</button>
+            <button class="filter-btn" onclick="filterProducts('Bread & Toast', this)">Bread & Toast</button>
+            <button class="filter-btn" onclick="filterProducts('Pastry & Donut', this)">Pastry & Donut</button>
+            <button class="filter-btn" onclick="filterProducts('Cake & Tart', this)">Cake & Tart</button>
+            <button class="filter-btn" onclick="filterProducts('Beverages', this)">Beverages</button>
+        </div>
+
+        <div class="product-grid" id="product-list">
+            <!-- Products rendered dynamically by JS -->
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="section-header">
+            <h2>Layanan Kami</h2>
+            <p>Kemudahan berbelanja dan menikmati sajian terbaik dari Queenaell Bakery.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🛵</div>
+                <h3>Delivery Area Solo Raya</h3>
+                <p>Pengiriman cepat dan aman dari Sukoharjo ke seluruh wilayah Solo Raya agar produk sampai dalam kondisi tetap segar.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎂</div>
+                <h3>Custom Tart & Hampers</h3>
+                <p>Pesanan kue tart buah segar maupun paket hampers spesial untuk ulang tahun, wisuda, dan acara keluarga.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">☕</div>
+                <h3>Coffee & Snack Pairing</h3>
+                <p>Paket kombinasi kopi kafe dan roti/pastry hangat yang cocok untuk menemani waktu kerja maupun bersantai.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section id="artikel">
+        <div class="section-header">
+            <h2>Artikel & Tips Kuliner</h2>
+            <p>Inspirasi resep, tips penyimpanan roti, dan cerita di balik dapur Queenaell Bakery.</p>
+        </div>
+        <div class="article-grid">
+            <div class="article-card">
+                <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=800&q=80" alt="Tips Menyimpan Roti">
+                <div class="article-body">
+                    <span class="article-date">Tips & Edukasi</span>
+                    <h3>Cara Menyimpan Butter Toast & Pastry Agar Tetap Renyah</h3>
+                    <p>Pelajari teknik menyimpan produk bakery di suhu ruang maupun chiller tanpa mengurangi kelembutan bagian dalamnya.</p>
+                </div>
+            </div>
+            <div class="article-card">
+                <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=800&q=80" alt="Pâte à Choux">
+                <div class="article-body">
+                    <span class="article-date">Wawasan Kuliner</span>
+                    <h3>Mengenal Pâte à Choux: Rahasia Adonan Kue Sus Klasik Prancis</h3>
+                    <p>Mengapa adonan sus bisa mengembang berongga dengan kulit luar yang garing? Simak teknik dasar pembuatannya di sini.</p>
+                </div>
+            </div>
+            <div class="article-card">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Coffee Pairing">
+                <div class="article-body">
+                    <span class="article-date">Rekomendasi Menu</span>
+                    <h3>Paduan Sempurna Iced Americano & Donat Caramel untuk Sore Hari</h3>
+                    <p>Kombinasi rasa pahit kopi yang segar menyeimbangkan manis lembut saus karamel keemasan pada donat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Queenaell Bakery</h4>
+                <p>Menyajikan kelezatan kuliner lokal dan internasional dengan bahan berkualitas tinggi serta cita rasa autentik setiap hari.</p>
+                <p>Instagram: <a href="https://instagram.com/bakes.queenaell" target="_blank">@bakes.queenaell</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Kategori Menu</h4>
+                <ul>
+                    <li><a href="#products">Bread & Toast</a></li>
+                    <li><a href="#products">Pastry & Donut</a></li>
+                    <li><a href="#products">Cake & Tart</a></li>
+                    <li><a href="#products">Beverages</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi Cepat</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#artikel">Artikel</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Get In Touch</h4>
+                <p>📍 Sukoharjo, Solo Raya, Jawa Tengah</p>
+                <p>📧 queenaell2@gmail.com</p>
+                <p>📞 +62 857-4277-9507</p>
+                <p>🕒 Senin – Sabtu: 09.00 – 20.00 WIB<br>Minggu: Tutup</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Queenaell Bakery. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Keranjang Belanja</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p style="text-align:center; color:#6E5D53; margin-top:40px;">Keranjang masih kosong.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="subtotal-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">Rp0</span>
+            </div>
+            <p style="font-size:0.8rem; color:#6E5D53; margin-bottom:12px;">Metode Pembayaran: Transfer Bank, E-Wallet & QRIS</p>
+            <button class="checkout-wa-btn" onclick="checkoutWhatsApp()">Pesan via WhatsApp</button>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Butter Toast",
+                category: "Bread & Toast",
+                price: 15000,
+                desc: "Lapisan luar yang renyah (garing) dan bagian dalam yang tetap lembut serta berkilau akibat resapan mentega yang meleleh.",
+                img: "https://images.unsplash.com/photo-1584776296944-ab6fb57b0bdd?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 2,
+                name: "Pâte à Choux",
+                category: "Pastry & Donut",
+                price: 25000,
+                desc: "Adonan kue sus Prancis yang renyah, sangat ideal untuk diisi vla, whipped cream, custard, atau es krim dengan topping berry.",
+                img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 3,
+                name: "Donat Caramel",
+                category: "Pastry & Donut",
+                price: 13000,
+                desc: "Donat empuk dan lembut dengan balutan saus karamel keemasan yang manis, creamy, dan lumer di setiap gigitan.",
+                img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 4,
+                name: "Fresh Fruit Fiesta Tart",
+                category: "Cake & Tart",
+                price: 120000,
+                desc: "Sensasi lembut, empuk, dan creamy dari bolu serta krim berpadu dengan tekstur segar buah anggur dan stroberi pilihan.",
+                img: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 5,
+                name: "Iced Americano",
+                category: "Beverages",
+                price: 19000,
+                desc: "Memiliki rasa kopi yang lugas, tegas, dan menyegarkan tanpa rasa manis bawaan.",
+                img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 6,
+                name: "Cappuccino Creamy Latte",
+                category: "Beverages",
+                price: 15000,
+                desc: "Perpaduan sempurna antara rasa kopi yang ramah di lidah dengan sensasi gurih, manis, dan tekstur yang sangat lembut.",
+                img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        let cart = [];
+
+        function formatRupiah(angka) {
+            return "Rp" + angka.toLocaleString("id-ID");
+        }
+
+        function renderProducts(filter = "all") {
+            const list = document.getElementById("product-list");
+            list.innerHTML = "";
+            const filtered = filter === "all" ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                list.innerHTML += `
+                    <div class="product-card">
+                        <img src="${product.img}" alt="${product.name}" class="product-img">
+                        <div class="product-body">
+                            <span class="product-cat">${product.category}</span>
+                            <h3 class="product-title">${product.name}</h3>
+                            <p class="product-desc">${product.desc}</p>
+                            <div class="product-footer">
+                                <span class="product-price">${formatRupiah(product.price)}</span>
+                                <button class="add-cart-btn" onclick="addToCart(${product.id})">+ Keranjang</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts(category, btn) {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderProducts(category);
+        }
+
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function changeQty(id, delta) {
+            const index = cart.findIndex(c => c.id === id);
+            if (index > -1) {
+                cart[index].qty += delta;
+                if (cart[index].qty <= 0) {
+                    cart.splice(index, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById("cart-items");
+            const countBadge = document.getElementById("cart-count");
+            const subtotalEl = document.getElementById("cart-subtotal");
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countBadge.textContent = totalQty;
+            subtotalEl.textContent = formatRupiah(subtotal);
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:#6E5D53; margin-top:40px;">Keranjang masih kosong.</p>`;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <span>${formatRupiah(item.price)} x ${item.qty}</span>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function toggleCart(forceOpen = null) {
+            const drawer = document.getElementById("cart-drawer");
+            const overlay = document.getElementById("cart-overlay");
+            if (forceOpen === true) {
+                drawer.classList.add("open");
+                overlay.classList.add("open");
+            } else {
+                drawer.classList.toggle("open");
+                overlay.classList.toggle("open");
+            }
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("Silakan pilih produk terlebih dahulu sebelum checkout.");
+                return;
+            }
+            const phone = "6285742779507";
+            let message = "Halo Queenaell Bakery, saya ingin memesan:%0A%0A";
+            cart.forEach((item, i) => {
+                message += `${i + 1}. ${item.name} (${item.qty}x) - ${formatRupiah(item.price * item.qty)}%0A`;
+            });
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            message += `%0A*Total Belanja: ${formatRupiah(subtotal)}*%0A%0AMohon informasi ketersediaan dan pembayaran (QRIS / Transfer). Terima kasih!`;
+            window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+        }
+
+        // Initial render
+        renderProducts();
+    </script>
+</body>
+</html>

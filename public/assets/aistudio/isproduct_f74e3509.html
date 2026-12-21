@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Queenaell - Food & Recipe</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fffaf4;
+            color: #4a3024;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 7%;
+
+            background: rgba(255, 250, 244, 0.96);
+            border-bottom: 1px solid #eaded1;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #b37a4b;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 600;
+            color: #6c5b50;
+        }
+
+        nav a:hover {
+            color: #b37a4b;
+        }
+
+        .header-btn {
+            padding: 11px 22px;
+            background: #4a3024;
+            color: white;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 680px;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+
+            padding: 80px 7%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fffaf4 0%,
+                    #f2e5d5 100%
+                );
+        }
+
+        .hero-text {
+            max-width: 620px;
+        }
+
+        .subtitle {
+            color: #a66f43;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(48px, 7vw, 82px);
+            line-height: .95;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #a56e45;
+            font-style: italic;
+        }
+
+        .hero-description {
+            max-width: 520px;
+            color: #75685e;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 23px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: #4a3024;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #765039;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 1px solid #cdbba8;
+        }
+
+        .btn-outline:hover {
+            background: #4a3024;
+            color: white;
+        }
+
+        /* =========================
+           HERO VISUAL
+        ========================= */
+
+        .hero-visual {
+            position: relative;
+            min-height: 470px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .circle {
+            position: absolute;
+
+            width: 400px;
+            height: 400px;
+
+            border-radius: 50%;
+
+            background: #d8b28c;
+        }
+
+        .plate {
+            width: 310px;
+            height: 310px;
+
+            border-radius: 50%;
+
+            position: relative;
+            z-index: 2;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                radial-gradient(
+                    circle,
+                    white 0%,
+                    white 56%,
+                    #e8d9c7 57%,
+                    white 64%
+                );
+
+            box-shadow:
+                0 25px 55px rgba(75, 48, 35, .2);
+        }
+
+        .food {
+            font-size: 100px;
+        }
+
+        .info-card {
+            position: absolute;
+            z-index: 5;
+
+            background: white;
+
+            padding: 14px 20px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 10px 30px rgba(75, 48, 35, .15);
+
+            font-size: 10px;
+
+            color: #76675c;
+        }
+
+        .info-card strong {
+            display: block;
+            color: #4a3024;
+            font-size: 13px;
+        }
+
+        .card-one {
+            top: 40px;
+            right: 0;
+        }
+
+        .card-two {
+            bottom: 35px;
+            left: 0;
+        }
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about {
+            padding: 100px 8%;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+
+            background: white;
+        }
+
+        .label {
+            color: #a66f43;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 5vw, 58px);
+            line-height: 1.05;
+        }
+
+        .section-title span {
+            color: #a56e45;
+            font-style: italic;
+        }
+
+        .about-text {
+            color: #75685e;
+            align-self: end;
+            max-width: 550px;
+        }
+
+        /* =========================
+           PRODUCTS
+        ========================= */
+
+        .products {
+            padding: 100px 7%;
+            background: #f7eee4;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 40px;
+        }
+
+        .view-all {
+            font-size: 12px;
+            font-weight: bold;
+            border-bottom: 1px solid #bda58d;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 30px rgba(75, 48, 35, .08);
+
+            transition: .3s;
+        }
+
+        .product:hover {
+            transform: translateY(-7px);
+        }
+
+        .product-image {
+            height: 210px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 65px;
+        }
+
+        .butter {
+            background: #f1ddbf;
+        }
+
+        .choux {
+            background: #ead5bd;
+        }
+
+        .americano {
+            background: #c7ab93;
+        }
+
+        .latte {
+            background: #dcc5ad;
+        }
+
+        .fruit {
+            background: #e9c9a9;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .category {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #a66f43;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .product h3 {
+            font-family: Georgia, serif;
+            font-size: 20px;
+            margin: 7px 0;
+        }
+
+        .product p {
+            font-size: 11px;
+            color: #76675c;
+            min-height: 60px;
+        }
+
+        .price {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           SERVICES
+        ========================= */
+
+        .services {
+            padding: 100px 8%;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 90px;
+
+            background: white;
+        }
+
+        .services-description {
+            color: #76675c;
+            margin-top: 25px;
+            max-width: 500px;
+        }
+
+        .service-list {
+            border-top: 1px solid #e5d9cc;
+        }
+
+        .service {
+            display: grid;
+            grid-template-columns: 45px 1fr;
+
+            padding: 25px 0;
+
+            border-bottom: 1px solid #e5d9cc;
+        }
+
+        .number {
+            color: #a66f43;
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        .service h3 {
+            font-family: Georgia, serif;
+            font-size: 23px;
+        }
+
+        .service p {
+            color: #76675c;
+            font-size: 12px;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+
+        .cta {
+            margin: 0 6%;
+            padding: 65px 7%;
+
+            background: #4a3024;
+            color: white;
+
+            border-radius: 25px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 30px;
+        }
+
+        .cta .label {
+            color: #d9ae84;
+        }
+
+        .cta .section-title {
+            font-size: 47px;
+        }
+
+        .cta .section-title span {
+            color: #dfb88f;
+        }
+
+        .btn-white {
+            background: white;
+            color: #4a3024;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            margin-top: 80px;
+
+            padding: 65px 7% 25px;
+
+            background: #f4ede4;
+
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+
+            gap: 50px;
+        }
+
+        .footer-text {
+            color: #76675c;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .footer-links,
+        .contact {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+
+            color: #76675c;
+            font-size: 12px;
+        }
+
+        .footer-title {
+            color: #4a3024;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .copyright {
+            grid-column: 1 / -1;
+
+            border-top: 1px solid #ddcfc0;
+
+            padding-top: 20px;
+
+            font-size: 10px;
+            color: #8b7b6e;
+        }
+
+        /* =========================
+           RESPONSIVE TABLET
+        ========================= */
+
+        @media (max-width: 1100px) {
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                margin-top: 40px;
+            }
+        }
+
+        /* =========================
+           RESPONSIVE MOBILE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 17px 5%;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .header-btn {
+                display: none;
+            }
+
+            .hero {
+                padding: 60px 7%;
+            }
+
+            .hero h1 {
+                font-size: 55px;
+            }
+
+            .hero-visual {
+                min-height: 350px;
+            }
+
+            .circle {
+                width: 280px;
+                height: 280px;
+            }
+
+            .plate {
+                width: 220px;
+                height: 220px;
+            }
+
+            .food {
+                font-size: 65px;
+            }
+
+            .about,
+            .services {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 75px 7%;
+            }
+
+            .products {
+                padding: 75px 7%;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: start;
+                gap: 20px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .cta {
+                flex-direction: column;
+                align-items: start;
+            }
+
+            footer {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .logo {
+                font-size: 25px;
+            }
+
+            .hero h1 {
+                font-size: 44px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .hero-visual {
+                min-height: 300px;
+            }
+
+            .circle {
+                width: 235px;
+                height: 235px;
+            }
+
+            .plate {
+                width: 185px;
+                height: 185px;
+            }
+
+            .food {
+                font-size: 55px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 230px;
+            }
+
+            .cta .section-title {
+                font-size: 37px;
+            }
+
+            footer {
+                grid-template-columns: 1fr;
+            }
+
+            .copyright {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ===================================
+     HEADER
+=================================== -->
+
+<header>
+
+    <a href="#home" class="logo">
+        Queenaell<span>.</span>
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#product">Product</a>
+        <a href="#services">Services</a>
+        <a href="#artikel">Artikel</a>
+    </nav>
+
+    <a href="#product" class="header-btn">
+        Order Now
+    </a>
+
+</header>
+
+
+<!-- ===================================
+     HERO / HOME
+=================================== -->
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <div class="subtitle">
+            QUEENAELL FOOD & RECIPE
+        </div>
+
+        <h1>
+            Upgrade Your
+            <br>
+            <span>Cooking Game.</span>
+        </h1>
+
+        <p class="hero-description">
+            Temukan sajian lezat, resep pilihan, dan pengalaman
+            kuliner yang dibuat untuk menemani setiap momen.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#product" class="btn btn-primary">
+                Explore Menu →
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+                Discover Queenaell
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="circle"></div>
+
+        <div class="plate">
+            <div class="food">
+                🍓
+            </div>
+        </div>
+
+        <div class="info-card card-one">
+            Today's Pick
+            <strong>Fresh Fruit Tart</strong>
+        </div>
+
+        <div class="info-card card-two">
+            Made with
+            <strong>Love & Butter</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ===================================
+     ABOUT
+=================================== -->
+
+<section class="about" id="about">
+
+    <div>
+
+        <div class="label">
+            ABOUT QUEENAELL
+        </div>
+
+        <h2 class="section-title">
+            Simple ingredients,
+            <br>
+            <span>memorable taste.</span>
+        </h2>
+
+    </div>
+
+    <p class="about-text">
+
+        Queenaell menyajikan kelezatan kuliner lokal dan
+        internasional dengan bahan berkualitas tinggi serta
+        cita rasa autentik.
+
+        <br><br>
+
+        Temukan resep, ulasan makanan, produk pilihan,
+        dan penawaran spesial yang hadir setiap hari.
+
+    </p>
+
+</section>
+
+
+<!-- ===================================
+     PRODUCT
+=================================== -->
+
+<section class="products" id="product">
+
+    <div class="section-header">
+
+        <div>
+
+            <div class="label">
+                OUR FAVOURITES
+            </div>
+
+            <h2 class="section-title">
+                Best of <span>Queenaell</span>
+            </h2>
+
+        </div>
+
+        <a href="#" class="view-all">
+            View All Products →
+        </a>
+
+    </div>
+
+
+    <div class="products-grid">
+
+        <!-- Butter Toast -->
+
+        <div class="product">
+
+            <div class="product-image butter">
+                🍞
+            </div>
+
+            <div class="product-content">
+
+                <div class="category">
+                    Bakery
+                </div>
+
+                <h3>
+                    Butter Toast
+                </h3>
+
+                <p>
+                    Lapisan luar yang renyah dan bagian
+                    dalam tetap lembut dengan aroma
+                    mentega yang menggoda.
+                </p>
+
+                <div class="price">
+                    Rp15.000
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Pate Choux -->
+
+        <div class="product">
+
+            <div class="product-image choux">
+                🥐
+            </div>
+
+            <div class="product-content">
+
+                <div class="category">
+                    Pastry
+                </div>
+
+                <h3>
+                    Pâte à Choux
+                </h3>
+
+                <p>
+                    Adonan kue sus Prancis yang renyah
+                    dengan isian creamy dan topping berry.
+                </p>
+
+                <div class="price">
+                    Rp25.000
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Americano -->
+
+        <div class="product">
+
+            <div class="product-image americano">
+                ☕
+            </div>
+
+            <div class="product-content">
+
+                <div class="category">
+                    Coffee
+                </div>
+
+                <h3>
+                    Iced Americano
+                </h3>
+
+                <p>
+                    Kopi dengan rasa lugas, tegas,
+                    dan menyegarkan tanpa rasa manis.
+                </p>
+
+                <div class="price">
+                    Rp19.000
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Cappuccino -->
+
+        <div class="product">
+
+            <div class="product-image latte">
+                🥤
+            </div>
+
+            <div class="product-content">
+
+                <div class="category">
+                    Coffee
+                </div>
+
+                <h3>
+                    Cappuccino Creamy Latte
+                </h3>
+
+                <p>
+                    Perpaduan kopi yang ramah di lidah
+                    dengan sensasi gurih, manis, dan lembut.
+                </p>
+
+                <div class="price">
+                    Rp15.000
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Fruit Tart -->
+
+        <div class="product">
+
+            <div class="product-image fruit">
+                🍓
+            </div>
+
+            <div class="product-content">
+
+                <div class="category">
+                    Signature
+                </div>
+
+                <h3>
+                    Fresh Fruit Fiesta Tart
+                </h3>
+
+                <p>
+                    Bolu dan krim lembut berpadu dengan
+                    tekstur buah segar yang crunchy.
+                </p>
+
+                <div class="price">
+                    Rp120.000
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ===================================
+     SERVICES
+=================================== -->
+
+<section class="services" id="services">
+
+    <div>
+
+        <div class="label">
+            WHY QUEENAELL
+        </div>
+
+        <h2 class="section-title">
+            A little taste of
+            <br>
+            <span>something special.</span>
+        </h2>
+
+        <p class="services-description">
+
+            Lebih dari sekadar menu. Queenaell hadir sebagai
+            ruang untuk menikmati makanan, menemukan resep,
+            dan mendapatkan inspirasi kuliner.
+
+        </p>
+
+    </div>
+
+
+    <div class="service-list">
+
+        <div class="service">
+
+            <span class="number">
+                01
+            </span>
+
+            <div>
+
+                <h3>
+                    Quality Ingredients
+                </h3>
+
+                <p>
+                    Menggunakan bahan berkualitas untuk
+                    menghasilkan rasa yang konsisten.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="service">
+
+            <span class="number">
+                02
+            </span>
+
+            <div>
+
+                <h3>
+                    Curated Recipes
+                </h3>
+
+                <p>
+                    Resep dan inspirasi masakan yang
+                    mudah dipahami dan diikuti.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="service">
+
+            <span class="number">
+                03
+            </span>
+
+            <div>
+
+                <h3>
+                    Special Offers
+                </h3>
+
+                <p>
+                    Nikmati berbagai penawaran menarik
+                    dari Queenaell.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ===================================
+     CTA
+=================================== -->
+
+<section class="cta" id="artikel">
+
+    <div>
+
+        <div class="label">
+            READY TO TASTE?
+        </div>
+
+        <h2 class="section-title">
+            Make every meal
+            <br>
+            <span>a little more special.</span>
+        </h2>
+
+    </div>
+
+    <a href="#product" class="btn btn-white">
+        Explore Queenaell →
+    </a>
+
+</section>
+
+
+<!-- ===================================
+     FOOTER
+=================================== -->
+
+<footer>
+
+    <div>
+
+        <div class="logo">
+            Queenaell<span>.</span>
+        </div>
+
+        <p class="footer-text">
+            Menyajikan kelezatan kuliner lokal dan
+            internasional dengan cita rasa autentik.
+        </p>
+
+    </div>
+
+
+    <div class="footer-links">
+
+        <div class="footer-title">
+            Quick Links
+        </div>
+
+        <a href="#about">
+            About Us
+        </a>
+
+        <a href="#product">
+            Product
+        </a>
+
+        <a href="#services">
+            Services
+        </a>
+
+        <a href="#artikel">
+            Artikel
+        </a>
+
+    </div>
+
+
+    <div class="contact">
+
+        <div class="footer-title">
+            Get In Touch
+        </div>
+
+        <p>
+            queenael2@gmail.com
+        </p>
+
+        <p>
+            +62 857-4277-9507
+        </p>
+
+        <p>
+            Mon - Fri 09:00 - 20:00
+        </p>
+
+    </div>
+
+
+    <div class="copyright">
+        © 2026 Queenaell. All Rights Reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>

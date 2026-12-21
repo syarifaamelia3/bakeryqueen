@@ -717,37 +717,40 @@ export default function App() {
             className="qb-slide px-4 sm:px-8 lg:px-14"
           >
             <div className="max-w-7xl mx-auto space-y-5">
-              <div className="bg-white rounded-3xl p-6 sm:p-7 border border-pastry/12 shadow-editorial flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                  <span className="inline-block px-3 py-1 rounded-full bg-sand text-caramelDeep text-xs font-extrabold uppercase tracking-wide">
-                    03 &bull; Product Catalog
-                  </span>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-pastry mt-1">
-                    Pilihan Menu Queenaell Bakery
-                  </h2>
-                  <p className="text-xs sm:text-sm text-cocoa mt-1">
-                    Tekan <strong>+ Tambah</strong> atau gunakan <strong>- / +</strong> pada kartu menu untuk
-                    memasukkan item ke keranjang.
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <input
-                    type="search"
-                    value={searchKeyword}
-                    placeholder="Cari nama atau kategori menu..."
-                    onChange={(e) => setSearchKeyword(e.target.value)}
-                    className="rounded-2xl border border-pastry/20 bg-cream px-3.5 py-2 text-xs font-medium text-pastry focus:outline-none focus:border-caramel"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setIsCartOpen(true)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-caramel hover:bg-caramelDeep text-cream text-xs sm:text-sm font-bold shadow-soft transition shrink-0"
-                  >
-                    <span>+ Keranjang</span>
-                    <span className="px-2 py-0.5 rounded-full bg-cream text-pastry text-xs font-extrabold tabular-nums">
-                      {totalQty}
+              <div className="relative bg-white rounded-3xl overflow-hidden p-6 sm:p-7 pb-48 sm:pb-56 lg:pb-7 border border-pastry/12 shadow-editorial">
+                <HomeVideoSection />
+                <div className="relative z-10 max-w-xl space-y-4">
+                  <div>
+                    <span className="inline-block px-3 py-1 rounded-full bg-sand text-caramelDeep text-xs font-extrabold uppercase tracking-wide">
+                      03 &bull; Product Catalog
                     </span>
-                  </button>
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-pastry mt-1">
+                      Pilihan Menu Queenaell Bakery
+                    </h2>
+                    <p className="text-xs sm:text-sm text-cocoa mt-1">
+                      Tekan <strong>+ Tambah</strong> atau gunakan <strong>- / +</strong> pada kartu menu untuk
+                      memasukkan item ke keranjang.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <input
+                      type="search"
+                      value={searchKeyword}
+                      placeholder="Cari nama atau kategori menu..."
+                      onChange={(e) => setSearchKeyword(e.target.value)}
+                      className="rounded-2xl border border-pastry/20 bg-cream px-3.5 py-2 text-xs font-medium text-pastry focus:outline-none focus:border-caramel"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setIsCartOpen(true)}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-caramel hover:bg-caramelDeep text-cream text-xs sm:text-sm font-bold shadow-soft transition shrink-0"
+                    >
+                      <span>+ Keranjang</span>
+                      <span className="px-2 py-0.5 rounded-full bg-cream text-pastry text-xs font-extrabold tabular-nums">
+                        {totalQty}
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
 

@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queenaell Bakery (QueenEats Bakery) — Artisanal Patisserie &amp; Solo Raya Delivery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Configure Tailwind theme tokens for Queenaell Bakery's warm patisserie identity
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF5EE',
+            pastry: '#2B1B12',
+            cocoa: '#4E372A',
+            caramel: '#C87D32',
+            caramelDeep: '#A46120',
+            sage: '#2F6F4E',
+            sageDeep: '#23563C',
+            sand: '#F1E6D6'
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 16px 36px -14px rgba(43, 27, 18, 0.16)',
+            soft: '0 8px 22px -8px rgba(43, 27, 18, 0.10)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Lock outer viewport so horizontal slides translate cleanly while each slide scrolls vertically */
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #FAF5EE;
+      color: #2B1B12;
+    }
+
+    /* Horizontal 5-slide track */
+    .qb-slides-track {
+      display: flex;
+      width: 500%;
+      height: 100%;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Each horizontal slide pane scrolls vertically inside viewport/iframe */
+    .qb-slide {
+      width: 20%;
+      height: 100%;
+      flex-shrink: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-top: 8.6rem;
+      padding-bottom: 2.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .qb-slide {
+        padding-top: 7.4rem;
+      }
+    }
+
+    .qb-slide::-webkit-scrollbar,
+    #cartDrawerItems::-webkit-scrollbar {
+      width: 6px;
+    }
+    .qb-slide::-webkit-scrollbar-track,
+    #cartDrawerItems::-webkit-scrollbar-track {
+      background: rgba(43, 27, 18, 0.05);
+    }
+    .qb-slide::-webkit-scrollbar-thumb,
+    #cartDrawerItems::-webkit-scrollbar-thumb {
+      background: rgba(200, 125, 50, 0.42);
+      border-radius: 9999px;
+    }
+    .qb-slide::-webkit-scrollbar-thumb:hover,
+    #cartDrawerItems::-webkit-scrollbar-thumb:hover {
+      background: rgba(200, 125, 50, 0.72);
+    }
+
+    .qb-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .qb-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .qb-drawer {
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .qb-drawer.open {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="bg-cream text-pastry font-sans antialiased selection:bg-caramel selection:text-cream h-screen w-screen overflow-hidden flex flex-col">
+
+  <!-- Busy Commercial Header: Top Promo Bar + Main Nav + Sub-Nav Slide & Quick Filter Bar -->
+  <header id="qbHeader" class="fixed top-0 left-0 right-0 z-40 bg-cream/98 backdrop-blur-md border-b border-pastry/12 shadow-soft">
+    <!-- 1. Rotating Announcement / Promo Strip -->
+    <div class="bg-pastry text-cream text-[11px] sm:text-xs px-3 sm:px-6 py-1.5 border-b border-cream/10">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded-full bg-caramel text-cream text-[10px] font-extrabold uppercase shrink-0">
+            Promo &amp; Info
+          </span>
+          <button
+            type="button"
+            onclick="goToSlide(3)"
+            id="promoBannerText"
+            class="truncate text-left hover:text-[#F4B97A] transition font-medium"
+          >
+            Dipanggang segar harian di Manang, Grogol, Sukoharjo &bull; Ongkir Solo Raya mulai Rp 3.000
+          </button>
+        </div>
+        <div class="hidden md:flex items-center gap-3 text-[11px] text-cream/85 shrink-0">
+          <span>Buka 08.00–20.00 WIB</span>
+          <span class="text-cream/30">&bull;</span>
+          <a href="https://wa.me/6285742779507" target="_blank" rel="noopener noreferrer" class="text-[#F4B97A] font-bold hover:underline">
+            WA 0857-4277-9507
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Main Navigation Bar -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand Identity -->
+      <button
+        type="button"
+        onclick="goToSlide(0)"
+        class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0"
+        aria-label="Ke Beranda Queenaell Bakery"
+      >
+        <div class="w-10 h-10 rounded-2xl bg-pastry text-cream flex items-center justify-center shadow-sm group-hover:bg-caramel transition">
+          <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" aria-hidden="true">
+            <path d="M6 19C6 13.5 10.5 9 16 9C21.5 9 26 13.5 26 19" stroke="#FAF5EE" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M9 19.5C9.5 15.8 12.4 13.5 16 13.5C19.6 13.5 22.5 15.8 23 19.5" stroke="#F4B97A" stroke-width="2" stroke-linecap="round" />
+            <path d="M5 21.5H27" stroke="#FAF5EE" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-pastry leading-tight">
+            Queenaell Bakery
+          </div>
+          <div class="text-[10px] sm:text-[11px] text-cocoa font-medium leading-tight">
+            QueenEats Bakery &bull; Solo Raya
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Slide Navigation Links -->
+      <nav aria-label="Navigasi Halaman Utama" class="hidden xl:flex items-center gap-1 bg-sand p-1 rounded-2xl border border-pastry/10">
+        <button type="button" data-slide-tab="0" onclick="goToSlide(0)" class="qb-tab px-3 py-1.5 rounded-xl text-xs font-bold transition text-cocoa hover:text-pastry">Home</button>
+        <button type="button" data-slide-tab="1" onclick="goToSlide(1)" class="qb-tab px-3 py-1.5 rounded-xl text-xs font-bold transition text-cocoa hover:text-pastry">About Us</button>
+        <button type="button" data-slide-tab="2" onclick="goToSlide(2)" class="qb-tab px-3 py-1.5 rounded-xl text-xs font-bold transition text-cocoa hover:text-pastry">Product</button>
+        <button type="button" data-slide-tab="3" onclick="goToSlide(3)" class="qb-tab px-3 py-1.5 rounded-xl text-xs font-bold transition text-cocoa hover:text-pastry">Services</button>
+        <button type="button" data-slide-tab="4" onclick="goToSlide(4)" class="qb-tab px-3 py-1.5 rounded-xl text-xs font-bold transition text-cocoa hover:text-pastry">Artikel</button>
+      </nav>
+
+      <!-- Search Input Bar -->
+      <div class="hidden md:flex items-center flex-1 max-w-xs bg-white rounded-2xl border border-pastry/15 px-3 py-1.5 focus-within:border-caramel shadow-inner">
+        <span class="text-xs text-cocoa mr-2" aria-hidden="true">&#128269;</span>
+        <input
+          id="headerSearchInput"
+          type="search"
+          placeholder="Cari croissant, toast, cake, drink..."
+          oninput="handleHeaderSearch(this.value)"
+          class="w-full bg-transparent text-xs font-medium text-pastry placeholder:text-cocoa/60 focus:outline-none"
+        />
+      </div>
+
+      <!-- WhatsApp CTA & Live Cart Button -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a
+          href="https://wa.me/6285742779507?text=Halo%20Queenaell%20Bakery%20(QueenEats)%2C%20saya%20ingin%20bertanya%20%2F%20memesan."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-sage hover:bg-sageDeep text-cream text-xs font-bold shadow-sm transition"
+        >
+          <span aria-hidden="true">&#128172;</span>
+          <span class="hidden sm:inline">0857-4277-9507</span>
+          <span class="sm:hidden">WA</span>
+        </a>
+
+        <button
+          type="button"
+          onclick="openCart()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-caramel hover:bg-caramelDeep text-cream text-xs font-extrabold shadow-sm transition"
+          aria-label="Buka Keranjang Pemesanan"
+        >
+          <span class="text-sm leading-none font-black">+</span>
+          <span class="hidden sm:inline">Keranjang</span>
+          <span id="headerCartCount" class="px-1.5 py-0.5 rounded-full bg-cream text-pastry text-[11px] font-extrabold leading-none">0</span>
+          <span id="headerCartTotal" class="hidden lg:inline text-[11px] font-bold text-cream/95">Rp 0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Sub-Navigation Bar: Slide Pills + Quick Category Shortcuts + Store Status -->
+    <div class="bg-sand/95 border-t border-pastry/10 px-3 sm:px-6 py-1.5">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto">
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" data-slide-tab="0" onclick="goToSlide(0)" class="qb-tab px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap text-cocoa">Home</button>
+          <button type="button" data-slide-tab="1" onclick="goToSlide(1)" class="qb-tab px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap text-cocoa">About Us</button>
+          <button type="button" data-slide-tab="2" onclick="goToSlide(2)" class="qb-tab px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap text-cocoa">Product</button>
+          <button type="button" data-slide-tab="3" onclick="goToSlide(3)" class="qb-tab px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap text-cocoa">Services</button>
+          <button type="button" data-slide-tab="4" onclick="goToSlide(4)" class="qb-tab px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap text-cocoa">Artikel</button>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-1.5 text-[11px]">
+          <span class="text-cocoa/80 font-semibold">Menu Cepat:</span>
+          <button type="button" onclick="quickJumpCategory('Pastry & Croissant')" class="px-2 py-0.5 rounded-full bg-white hover:bg-caramel hover:text-cream border border-pastry/12 font-semibold transition">Croissant &amp; Pastry</button>
+          <button type="button" onclick="quickJumpCategory('Bread & Toast')" class="px-2 py-0.5 rounded-full bg-white hover:bg-caramel hover:text-cream border border-pastry/12 font-semibold transition">Garlic Toast</button>
+          <button type="button" onclick="quickJumpCategory('Cakes & Tarts')" class="px-2 py-0.5 rounded-full bg-white hover:bg-caramel hover:text-cream border border-pastry/12 font-semibold transition">Cake &amp; Tart</button>
+          <button type="button" onclick="quickJumpCategory('Specialty Beverages')" class="px-2 py-0.5 rounded-full bg-white hover:bg-caramel hover:text-cream border border-pastry/12 font-semibold transition">Beverages</button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 text-[11px] font-bold text-sageDeep">
+          <span class="w-2 h-2 rounded-full bg-sage inline-block"></span>
+          <span>Buka &bull; Manang, Grogol</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Horizontal 5-Slide Viewport -->
+  <main id="qbViewport" class="relative flex-1 w-full overflow-hidden">
+    <div id="qbSlidesTrack" class="qb-slides-track">
+
+      <!-- SLIDE 01: HOME -->
+      <section id="slide-0" aria-label="Home" class="qb-slide px-4 sm:px-8 lg:px-14">
+        <div class="max-w-7xl mx-auto space-y-7">
+          <!-- Hero Showcase -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-pastry/12 shadow-editorial grid lg:grid-cols-12 gap-7 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sand text-caramelDeep text-xs font-extrabold uppercase tracking-wide border border-caramel/20">
+                <span>&#10024;</span> Artisanal Patisserie &bull; Manang, Grogol, Sukoharjo
+              </div>
+              <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-pastry leading-[1.15]">
+                Pastry Renyah Berlapis &amp; Roti Hangat Khas <span class="italic text-caramelDeep">Queenaell Bakery</span>
+              </h1>
+              <p class="text-cocoa text-sm sm:text-base leading-relaxed max-w-2xl">
+                Dikenal juga sebagai <strong>QueenEats Bakery</strong> di kawasan <strong>Manang, Grogol, Sukoharjo</strong>. Nikmati butter croissant, pain au chocolat, garlic cheese toast, black forest cake, donat, puding, dan minuman segar dengan pengiriman terjangkau ke seluruh Solo Raya.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+                <button
+                  type="button"
+                  onclick="goToSlide(2)"
+                  class="px-5 py-3 rounded-2xl bg-caramel hover:bg-caramelDeep text-cream text-xs sm:text-sm font-bold shadow-soft transition"
+                >
+                  + Buka Katalog Menu
+                </button>
+                <button
+                  type="button"
+                  onclick="goToSlide(3)"
+                  class="px-4 py-3 rounded-2xl bg-sand hover:bg-sand/80 text-pastry border border-pastry/15 text-xs sm:text-sm font-bold transition"
+                >
+                  Cek Ongkir Solo Raya
+                </button>
+                <button
+                  type="button"
+                  onclick="goToSlide(4)"
+                  class="px-4 py-3 rounded-2xl bg-cream hover:bg-sand text-cocoa border border-pastry/12 text-xs sm:text-sm font-bold transition"
+                >
+                  Baca Artikel Pastry
+                </button>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-cocoa font-medium">
+                <span>&#9716; Dipanggang segar harian (08.00–20.00 WIB)</span>
+                <span>&#9716; WhatsApp Order: <strong>0857-4277-9507</strong></span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="relative rounded-3xl overflow-hidden aspect-[4/3] bg-sand border border-pastry/12 shadow-editorial">
+                <img
+                  src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80"
+                  alt="Butter Croissant Berlapis Queenaell Bakery"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden w-full h-full items-center justify-center bg-sand p-6">
+                  <svg viewBox="0 0 240 160" class="w-48 h-32" fill="none" aria-hidden="true">
+                    <rect width="240" height="160" rx="18" fill="#F1E6D6" />
+                    <path d="M52 104C52 72 82 48 120 48C158 48 188 72 188 104" stroke="#C87D32" stroke-width="7" stroke-linecap="round" />
+                    <path d="M70 104C74 80 95 65 120 65C145 65 166 80 170 104" stroke="#2B1B12" stroke-width="5" stroke-linecap="round" />
+                    <text x="120" y="132" text-anchor="middle" fill="#2B1B12" font-size="13" font-weight="700">Queenaell Bakery</text>
+                  </svg>
+                </div>
+                <div class="absolute bottom-3 left-3 right-3 bg-pastry/92 backdrop-blur-sm text-cream px-4 py-2.5 rounded-2xl flex items-center justify-between gap-2 text-xs">
+                  <div>
+                    <div class="font-bold">Butter Croissant</div>
+                    <div class="text-[11px] text-cream/75">Renyah berlapis, harum mentega</div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="addToCart('butter-croissant')"
+                    class="px-3 py-1.5 rounded-xl bg-caramel hover:bg-caramelDeep text-cream font-extrabold shrink-0 transition"
+                  >
+                    + Rp 18.000
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Highlight Pillars -->
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-pastry/12 shadow-soft">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-caramelDeep mb-1">01 &bull; Lapisan Presisi</div>
+              <h2 class="font-serif font-bold text-lg text-pastry">Tekstur Berlapis &amp; Empuk</h2>
+              <p class="text-xs sm:text-sm text-cocoa mt-1.5 leading-relaxed">
+                Laminasi dingin dan fermentasi terukur menghadirkan kulit luar renyah tipis dengan bagian dalam lembut bersarang.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-pastry/12 shadow-soft">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-sageDeep mb-1">02 &bull; Menu Variatif</div>
+              <h2 class="font-serif font-bold text-lg text-pastry">Pastry, Toast, Cake &amp; Drink</h2>
+              <p class="text-xs sm:text-sm text-cocoa mt-1.5 leading-relaxed">
+                8 menu pilihan utama di 6 kategori untuk sarapan, camilan sore, hampers, maupun acara keluarga.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-pastry/12 shadow-soft">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-caramelDeep mb-1">03 &bull; Pengiriman Hemat</div>
+              <h2 class="font-serif font-bold text-lg text-pastry">Ongkir Solo Raya Terjangkau</h2>
+              <p class="text-xs sm:text-sm text-cocoa mt-1.5 leading-relaxed">
+                Mulai Rp 3.000 untuk Grogol/Manang/Babad, Rp 6.000 Sukoharjo Kota, Rp 8.000 Solo Kota, Rp 12.000 Karanganyar, dan Rp 15.000 Boyolali/Klaten.
+              </p>
+            </div>
+          </div>
+
+          <!-- Featured Favorites Preview Strip -->
+          <div class="bg-white rounded-3xl p-6 border border-pastry/12 shadow-soft space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-serif font-bold text-xl text-pastry">Menu Favorit Hari Ini</h2>
+                <p class="text-xs text-cocoa">Klik + untuk langsung memasukkan menu ke keranjang pemesanan.</p>
+              </div>
+              <button type="button" onclick="goToSlide(2)" class="text-xs font-extrabold text-caramelDeep hover:underline">
+                Lihat Semua Menu &rarr;
+              </button>
+            </div>
+            <div id="homeFeaturedGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+          </div>
+
+          <!-- Full Multi-Column Commercial Footer inside Slide Flow -->
+          <div id="footerSlot0" class="qb-footer-slot"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 02: ABOUT US -->
+      <section id="slide-1" aria-label="About Us" class="qb-slide px-4 sm:px-8 lg:px-14">
+        <div class="max-w-7xl mx-auto space-y-7">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-pastry/12 shadow-editorial grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-4">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-sand text-caramelDeep text-xs font-extrabold uppercase tracking-wide">
+                02 &bull; About Us
+              </span>
+              <h2 class="font-serif text-2xl sm:text-4xl font-bold text-pastry leading-tight">
+                Cerita Dapur Queenaell Bakery di Manang, Grogol, Sukoharjo
+              </h2>
+              <p class="text-sm sm:text-base text-cocoa leading-relaxed">
+                <strong>Queenaell Bakery</strong> (juga dikenal sebagai <strong>QueenEats Bakery</strong>) lahir dari kecintaan pada pastry berlapis yang renyah halus, roti susu yang empuk, serta camilan dan minuman yang menenangkan. Berlokasi di <strong>Manang, Grogol, Sukoharjo</strong>, kami melayani pelanggan di seluruh <strong>Solo Raya</strong>.
+              </p>
+              <p class="text-sm text-cocoa leading-relaxed">
+                Setiap adonan diolah dengan takaran yang konsisten dan dipanggang segar agar aromanya tetap menggugah saat tiba di meja Anda.
+              </p>
+
+              <div class="grid grid-cols-3 gap-3 pt-2">
+                <div class="bg-cream rounded-2xl p-3.5 border border-pastry/12 text-center">
+                  <div class="font-serif font-bold text-xl text-caramelDeep">8</div>
+                  <div class="text-[11px] text-cocoa font-semibold">Varian Menu Utama</div>
+                </div>
+                <div class="bg-cream rounded-2xl p-3.5 border border-pastry/12 text-center">
+                  <div class="font-serif font-bold text-xl text-caramelDeep">6</div>
+                  <div class="text-[11px] text-cocoa font-semibold">Kategori Produk</div>
+                </div>
+                <div class="bg-cream rounded-2xl p-3.5 border border-pastry/12 text-center">
+                  <div class="font-serif font-bold text-xl text-caramelDeep">Solo Raya</div>
+                  <div class="text-[11px] text-cocoa font-semibold">Area Layanan</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <div class="rounded-3xl overflow-hidden aspect-[16/10] bg-sand border border-pastry/12 shadow-soft">
+                <img
+                  src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80"
+                  alt="Proses Pemanggangan Roti & Pastry Queenaell Bakery"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden w-full h-full items-center justify-center bg-sand p-6">
+                  <svg viewBox="0 0 260 150" class="w-52 h-32" fill="none" aria-hidden="true">
+                    <rect width="260" height="150" rx="16" fill="#F1E6D6" />
+                    <circle cx="130" cy="66" r="32" fill="#C87D32" opacity="0.22" />
+                    <path d="M104 74C104 58 116 46 130 46C144 46 156 58 156 74H104Z" fill="#C87D32" />
+                    <text x="130" y="114" text-anchor="middle" fill="#2B1B12" font-size="13" font-weight="700">Manang, Grogol, Sukoharjo</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="bg-sand/80 rounded-2xl p-4 border border-pastry/12 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs">
+                  <div class="font-extrabold uppercase text-caramelDeep">Instagram &amp; Kontak Langsung</div>
+                  <div class="font-semibold text-pastry mt-0.5">@queen_eatss &bull; @bakes.queenaell &bull; WA 0857-4277-9507</div>
+                </div>
+                <button
+                  type="button"
+                  onclick="goToSlide(2)"
+                  class="px-4 py-2 rounded-xl bg-pastry hover:bg-cocoa text-cream text-xs font-bold transition"
+                >
+                  Jelajahi Produk &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="footerSlot1" class="qb-footer-slot"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 03: PRODUCT CATALOG -->
+      <section id="slide-2" aria-label="Product" class="qb-slide px-4 sm:px-8 lg:px-14">
+        <div class="max-w-7xl mx-auto space-y-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-pastry/12 shadow-editorial flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-sand text-caramelDeep text-xs font-extrabold uppercase tracking-wide">
+                03 &bull; Product Catalog
+              </span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pastry mt-1">
+                Pilihan Menu Queenaell Bakery
+              </h2>
+              <p class="text-xs sm:text-sm text-cocoa mt-1">
+                Tekan <strong>+ Tambah</strong> atau gunakan <strong>- / +</strong> pada kartu menu untuk memasukkan item ke keranjang.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <input
+                id="catalogSearchInput"
+                type="search"
+                placeholder="Cari nama atau kategori menu..."
+                oninput="handleCatalogSearch(this.value)"
+                class="rounded-2xl border border-pastry/20 bg-cream px-3.5 py-2 text-xs font-medium text-pastry focus:outline-none focus:border-caramel"
+              />
+              <button
+                type="button"
+                onclick="openCart()"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-caramel hover:bg-caramelDeep text-cream text-xs sm:text-sm font-bold shadow-soft transition shrink-0"
+              >
+                <span>+ Keranjang</span>
+                <span id="catalogCartBadge" class="px-2 py-0.5 rounded-full bg-cream text-pastry text-xs font-extrabold">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+          <!-- Product Grid -->
+          <div id="productCatalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+          <div id="footerSlot2" class="qb-footer-slot"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 04: SERVICES & SOLO RAYA SHIPPING CALCULATOR -->
+      <section id="slide-3" aria-label="Services" class="qb-slide px-4 sm:px-8 lg:px-14">
+        <div class="max-w-7xl mx-auto space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-pastry/12 shadow-editorial">
+            <span class="inline-block px-3 py-1 rounded-full bg-sand text-caramelDeep text-xs font-extrabold uppercase tracking-wide">
+              04 &bull; Services &amp; Delivery
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pastry mt-1">
+              Kalkulator Ongkir Solo Raya, Pre-Order &amp; Pembayaran
+            </h2>
+            <p class="text-xs sm:text-sm text-cocoa mt-1">
+              Tarif pengiriman lokal yang terjangkau di Solo Raya dengan pemesanan langsung ke WhatsApp <strong>0857-4277-9507</strong>.
+            </p>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <!-- Shipping Calculator -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-pastry/12 shadow-editorial space-y-4">
+              <h3 class="font-serif font-bold text-xl text-pastry">Kalkulator Estimasi Ongkir Solo Raya</h3>
+              <p class="text-xs sm:text-sm text-cocoa">
+                Pilih tujuan pengiriman dan perkiraan subtotal belanja. Pesanan mulai Rp 150.000 otomatis mendapat potongan ongkir Rp 3.000.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="shippingZoneSelect" class="block text-xs font-bold uppercase text-cocoa mb-1.5">
+                    Tujuan Pengiriman
+                  </label>
+                  <select
+                    id="shippingZoneSelect"
+                    onchange="syncShippingCalculator()"
+                    class="w-full rounded-xl border border-pastry/20 bg-cream px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-pastry focus:outline-none focus:border-caramel"
+                  ></select>
+                </div>
+                <div>
+                  <label for="shippingSubtotalInput" class="block text-xs font-bold uppercase text-cocoa mb-1.5">
+                    Perkiraan Subtotal (Rp)
+                  </label>
+                  <input
+                    id="shippingSubtotalInput"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="75000"
+                    oninput="syncShippingCalculator()"
+                    class="w-full rounded-xl border border-pastry/20 bg-cream px-3.5 py-2.5 text-xs sm:text-sm font-bold text-pastry focus:outline-none focus:border-caramel"
+                  />
+                </div>
+              </div>
+
+              <div id="shippingCalcSummary" class="rounded-2xl bg-sand/75 border border-pastry/12 p-4 space-y-2 text-xs sm:text-sm"></div>
+
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onclick="applyShippingZoneToCart()"
+                  class="px-4 py-2.5 rounded-xl bg-caramel hover:bg-caramelDeep text-cream text-xs sm:text-sm font-bold transition"
+                >
+                  Terapkan Zona ke Keranjang
+                </button>
+                <a
+                  href="https://wa.me/6285742779507?text=Halo%20Queenaell%20Bakery%2C%20saya%20ingin%20cek%20jadwal%20kirim%20dan%20ongkir."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2.5 rounded-xl bg-sage hover:bg-sageDeep text-cream text-xs sm:text-sm font-bold transition"
+                >
+                  Konfirmasi via WA
+                </a>
+              </div>
+            </div>
+
+            <!-- Hampers & Payment Channels -->
+            <div class="lg:col-span-5 space-y-5">
+              <div class="bg-white rounded-3xl p-6 border border-pastry/12 shadow-soft space-y-2.5">
+                <h3 class="font-serif font-bold text-lg text-pastry">Pre-Order Hampers &amp; Acara</h3>
+                <p class="text-xs sm:text-sm text-cocoa leading-relaxed">
+                  Tersedia box pilihan untuk hantaran, ulang tahun, arisan, atau snack meeting. Pesanan dalam jumlah banyak disarankan konfirmasi H-1 atau H-2.
+                </p>
+                <ul class="text-xs sm:text-sm text-pastry space-y-1 font-medium">
+                  <li>&#10003; Bisa mix pastry, roti, kue, dan minuman</li>
+                  <li>&#10003; Penyesuaian waktu kirim sesuai jadwal acara</li>
+                  <li>&#10003; Opsi pickup langsung atau kurir Solo Raya</li>
+                </ul>
+              </div>
+
+              <div class="bg-white rounded-3xl p-6 border border-pastry/12 shadow-soft space-y-2.5">
+                <h3 class="font-serif font-bold text-lg text-pastry">Metode Pembayaran</h3>
+                <p class="text-xs sm:text-sm text-cocoa leading-relaxed">
+                  Mendukung <strong>BRI (BRImo)</strong>, <strong>Mandiri (Livin')</strong>, <strong>QRIS</strong>, <strong>DANA</strong>, <strong>GoPay</strong>, <strong>ShopeePay</strong>, dan <strong>SakuKu</strong> setelah konfirmasi pesanan via WhatsApp.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="footerSlot3" class="qb-footer-slot"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 05: ARTIKEL -->
+      <section id="slide-4" aria-label="Artikel" class="qb-slide px-4 sm:px-8 lg:px-14">
+        <div class="max-w-7xl mx-auto space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-pastry/12 shadow-editorial space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-sand text-caramelDeep text-xs font-extrabold uppercase tracking-wide">
+                05 &bull; Artikel &amp; Edukasi Pastry
+              </span>
+              <div id="articleTopicTabs" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div id="articleReaderContent" class="space-y-4"></div>
+
+            <div class="pt-3 border-t border-pastry/10 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs sm:text-sm text-cocoa">
+                Siap menikmati pastry hangat &amp; renyah berlapis di rumah?
+              </span>
+              <button
+                type="button"
+                onclick="goToSlide(2)"
+                class="px-5 py-2.5 rounded-xl bg-caramel hover:bg-caramelDeep text-cream text-xs sm:text-sm font-bold transition"
+              >
+                + Pesan Menu Sekarang
+              </button>
+            </div>
+          </div>
+
+          <div id="footerSlot4" class="qb-footer-slot"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Desktop Slide Arrow Buttons -->
+    <button
+      id="prevSlideArrow"
+      type="button"
+      onclick="prevSlide()"
+      aria-label="Slide Sebelumnya"
+      class="hidden md:flex fixed left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white hover:bg-sand text-pastry border border-pastry/15 shadow-soft items-center justify-center font-bold transition disabled:opacity-30 disabled:pointer-events-none"
+    >
+      &#8592;
+    </button>
+
+    <button
+      id="nextSlideArrow"
+      type="button"
+      onclick="nextSlide()"
+      aria-label="Slide Berikutnya"
+      class="hidden md:flex fixed right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white hover:bg-sand text-pastry border border-pastry/15 shadow-soft items-center justify-center font-bold transition disabled:opacity-30 disabled:pointer-events-none"
+    >
+      &#8594;
+    </button>
+  </main>
+
+  <!-- Reusable Busy Commercial Footer Template -->
+  <template id="busyFooterTemplate">
+    <footer class="bg-pastry text-cream rounded-3xl overflow-hidden border border-pastry/20 shadow-editorial">
+      <div class="p-6 sm:p-8 lg:p-10 grid sm:grid-cols-2 lg:grid-cols-12 gap-8">
+        <!-- Column 1: Brand, Location, Social & Trust Badges -->
+        <div class="lg:col-span-4 space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-caramel text-cream flex items-center justify-center font-serif font-bold text-lg">Q</div>
+            <div>
+              <div class="font-serif font-bold text-lg text-cream leading-tight">Queenaell Bakery</div>
+              <div class="text-[11px] text-[#F4B97A] font-medium">QueenEats Bakery &bull; Solo Raya</div>
+            </div>
+          </div>
+          <p class="text-xs text-cream/80 leading-relaxed">
+            Dapur pastry, roti, kue, dan minuman artisan di <strong>Manang, Grogol, Sukoharjo</strong>. Dipanggang segar untuk menemani hari Anda dan keluarga.
+          </p>
+          <div class="text-xs text-cream/85 space-y-1">
+            <div><strong class="text-[#F4B97A]">Instagram:</strong> @queen_eatss &bull; @bakes.queenaell</div>
+            <div><strong class="text-[#F4B97A]">WhatsApp:</strong> 0857-4277-9507</div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-cream/10 text-cream border border-cream/15">Freshly Baked Daily</span>
+            <span class="px-2.5 py-1 rounded-full bg-cream/10 text-cream border border-cream/15">Higienis &amp; Terukur</span>
+            <span class="px-2.5 py-1 rounded-full bg-cream/10 text-cream border border-cream/15">Solo Raya Delivery</span>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Navigation & Categories -->
+        <div class="lg:col-span-2 space-y-2.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#F4B97A]">Halaman</div>
+          <ul class="space-y-1.5 text-xs text-cream/85">
+            <li><button type="button" onclick="goToSlide(0)" class="hover:text-[#F4B97A] transition">Home</button></li>
+            <li><button type="button" onclick="goToSlide(1)" class="hover:text-[#F4B97A] transition">About Us</button></li>
+            <li><button type="button" onclick="goToSlide(2)" class="hover:text-[#F4B97A] transition">Product Catalog</button></li>
+            <li><button type="button" onclick="goToSlide(3)" class="hover:text-[#F4B97A] transition">Services &amp; Ongkir</button></li>
+            <li><button type="button" onclick="goToSlide(4)" class="hover:text-[#F4B97A] transition">Artikel Pastry</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Solo Raya Zones & Payment Channels -->
+        <div class="lg:col-span-3 space-y-2.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#F4B97A]">Ongkir &amp; Pembayaran</div>
+          <div class="text-[11px] text-cream/80 space-y-1 leading-relaxed">
+            <div>Grogol / Manang / Babad: <strong>Rp 3.000</strong></div>
+            <div>Sukoharjo Kota: <strong>Rp 6.000</strong> &bull; Solo: <strong>Rp 8.000</strong></div>
+            <div>Karanganyar: <strong>Rp 12.000</strong> &bull; Boyolali/Klaten: <strong>Rp 15.000</strong></div>
+          </div>
+          <div class="pt-1 text-[11px] text-cream/85 leading-relaxed">
+            <span class="font-bold text-cream block mb-0.5">Metode Bayar:</span>
+            BRI (BRImo), Mandiri (Livin'), QRIS, DANA, GoPay, ShopeePay, SakuKu.
+          </div>
+        </div>
+
+        <!-- Column 4: Quick Inquiry / Promo Update Box -->
+        <div class="lg:col-span-3 space-y-2.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#F4B97A]">Pesan Cepat &amp; Info Promo</div>
+          <p class="text-[11px] text-cream/80 leading-relaxed">
+            Tulis kebutuhan pesanan Anda untuk info batch panggang dan hampers terbaru.
+          </p>
+          <div class="space-y-2">
+            <input
+              type="text"
+              placeholder="Contoh: Pesan croissant &amp; toast"
+              class="qb-quick-inquiry w-full rounded-xl bg-cream/10 border border-cream/20 px-3 py-2 text-xs text-cream placeholder:text-cream/50 focus:outline-none focus:border-caramel"
+            />
+            <button
+              type="button"
+              onclick="sendFooterQuickInquiry(this)"
+              class="w-full px-3.5 py-2 rounded-xl bg-caramel hover:bg-caramelDeep text-cream text-xs font-extrabold transition"
+            >
+              Kirim ke WhatsApp 0857-4277-9507
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Legal & Slide Progress Strip -->
+      <div class="bg-black/25 px-6 sm:px-8 py-3.5 border-t border-cream/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-cream/80">
+        <div>&copy; 2026 Queenaell Bakery. Hak Cipta Dilindungi. &bull; Manang, Grogol, Sukoharjo, Solo Raya</div>
+        <div class="flex items-center gap-1.5" role="tablist" aria-label="Indikator Halaman">
+          <button type="button" data-slide-dot="0" onclick="goToSlide(0)" aria-label="Halaman 1 Home" class="qb-dot h-2 rounded-full transition-all w-5 bg-caramel"></button>
+          <button type="button" data-slide-dot="1" onclick="goToSlide(1)" aria-label="Halaman 2 About Us" class="qb-dot h-2 rounded-full transition-all w-2 bg-cream/35 hover:bg-cream/65"></button>
+          <button type="button" data-slide-dot="2" onclick="goToSlide(2)" aria-label="Halaman 3 Product" class="qb-dot h-2 rounded-full transition-all w-2 bg-cream/35 hover:bg-cream/65"></button>
+          <button type="button" data-slide-dot="3" onclick="goToSlide(3)" aria-label="Halaman 4 Services" class="qb-dot h-2 rounded-full transition-all w-2 bg-cream/35 hover:bg-cream/65"></button>
+          <button type="button" data-slide-dot="4" onclick="goToSlide(4)" aria-label="Halaman 5 Artikel" class="qb-dot h-2 rounded-full transition-all w-2 bg-cream/35 hover:bg-cream/65"></button>
+        </div>
+      </div>
+    </footer>
+  </template>
+
+  <!-- Floating Shopping Cart Trigger -->
+  <button
+    id="floatingCartTrigger"
+    type="button"
+    onclick="openCart()"
+    class="fixed bottom-4 right-4 sm:right-6 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-pastry hover:bg-cocoa text-cream text-xs sm:text-sm font-bold shadow-editorial border border-cream/15 transition transform hover:-translate-y-0.5"
+    aria-label="Buka Keranjang"
+  >
+    <span class="w-5 h-5 rounded-full bg-caramel text-cream inline-flex items-center justify-center text-xs font-extrabold">+</span>
+    <span>Keranjang (<span id="floatingCartCount">0</span>)</span>
+    <span id="floatingCartSubtotal" class="text-[#F4B97A] font-extrabold">Rp 0</span>
+  </button>
+
+  <!-- Cart Drawer Backdrop & Slide-Over Panel -->
+  <div id="cartBackdrop" onclick="closeCart()" class="qb-backdrop fixed inset-0 z-50 bg-pastry/55 backdrop-blur-[2px]"></div>
+
+  <aside
+    id="cartDrawer"
+    aria-label="Keranjang Pemesanan"
+    class="qb-drawer fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-cream text-pastry border-l border-pastry/15 shadow-editorial flex flex-col"
+  >
+    <div class="p-4 sm:p-5 bg-pastry text-cream flex items-center justify-between">
+      <div>
+        <h2 class="font-serif font-bold text-lg">Keranjang Pemesanan</h2>
+        <p class="text-[11px] text-[#F4B97A]">Kirim pesanan ke WhatsApp 0857-4277-9507</p>
+      </div>
+      <button
+        type="button"
+        onclick="closeCart()"
+        aria-label="Tutup Keranjang"
+        class="w-9 h-9 rounded-xl bg-cream/10 hover:bg-cream/20 flex items-center justify-center font-bold text-lg transition"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div id="cartDrawerItems" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+
+    <div class="p-4 sm:p-5 bg-white border-t border-pastry/12 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label for="cartShippingZone" class="block text-[11px] font-bold uppercase text-cocoa mb-1">
+            Area Solo Raya
+          </label>
+          <select
+            id="cartShippingZone"
+            onchange="onCartShippingZoneChange(this.value)"
+            class="w-full rounded-xl border border-pastry/20 bg-cream px-2.5 py-2 text-xs font-semibold text-pastry"
+          ></select>
+        </div>
+        <div>
+          <label for="cartPaymentMethod" class="block text-[11px] font-bold uppercase text-cocoa mb-1">
+            Metode Bayar
+          </label>
+          <select
+            id="cartPaymentMethod"
+            class="w-full rounded-xl border border-pastry/20 bg-cream px-2.5 py-2 text-xs font-semibold text-pastry"
+          >
+            <option value="QRIS">QRIS</option>
+            <option value="BRI / BRImo">BRI / BRImo</option>
+            <option value="Mandiri / Livin'">Mandiri / Livin'</option>
+            <option value="DANA">DANA</option>
+            <option value="GoPay">GoPay</option>
+            <option value="ShopeePay">ShopeePay</option>
+            <option value="SakuKu">SakuKu</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label for="cartCustomerName" class="block text-[11px] font-bold uppercase text-cocoa mb-1">
+            Nama Pemesan
+          </label>
+          <input
+            id="cartCustomerName"
+            type="text"
+            placeholder="Nama Anda"
+            class="w-full rounded-xl border border-pastry/20 bg-cream px-3 py-2 text-xs font-medium text-pastry"
+          />
+        </div>
+        <div>
+          <label for="cartCustomerNote" class="block text-[11px] font-bold uppercase text-cocoa mb-1">
+            Alamat / Catatan
+          </label>
+          <input
+            id="cartCustomerNote"
+            type="text"
+            placeholder="Manang / Jam kirim"
+            class="w-full rounded-xl border border-pastry/20 bg-cream px-3 py-2 text-xs font-medium text-pastry"
+          />
+        </div>
+      </div>
+
+      <div class="space-y-1 pt-1 text-xs border-t border-pastry/10">
+        <div class="flex justify-between text-cocoa">
+          <span>Subtotal Produk</span>
+          <span id="cartSubtotalText" class="font-bold text-pastry">Rp 0</span>
+        </div>
+        <div class="flex justify-between text-cocoa">
+          <span>Estimasi Ongkir</span>
+          <span id="cartShippingText" class="font-bold text-pastry">Rp 0</span>
+        </div>
+        <div class="flex justify-between text-sm font-extrabold text-pastry pt-1">
+          <span>Total Perkiraan</span>
+          <span id="cartGrandTotalText" class="text-caramelDeep">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button
+          type="button"
+          onclick="clearAllCartItems()"
+          class="px-3.5 py-2.5 rounded-xl border border-pastry/20 hover:bg-sand text-xs font-bold text-pastry transition"
+        >
+          Kosongkan
+        </button>
+        <button
+          type="button"
+          onclick="sendOrderToWhatsApp()"
+          class="flex-1 px-4 py-2.5 rounded-xl bg-sage hover:bg-sageDeep text-cream text-xs sm:text-sm font-bold shadow-sm transition"
+        >
+          Checkout ke WhatsApp &rarr;
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div
+    id="qbToast"
+    role="status"
+    aria-live="polite"
+    class="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-pastry text-cream text-xs font-semibold shadow-editorial border border-cream/15 opacity-0 pointer-events-none transition-all duration-200 -translate-y-2"
+  ></div>
+
+  <script>
+    const WA_PHONE = '6285742779507';
+
+    const PROMO_MESSAGES = [
+      'Dipanggang segar harian di Manang, Grogol, Sukoharjo • Ongkir Solo Raya mulai Rp 3.000',
+      'Potongan ongkir Rp 3.000 untuk pesanan mulai Rp 150.000 (area pengiriman Solo Raya)',
+      'Tersedia pre-order hampers & snack acara • Order cepat WhatsApp 0857-4277-9507',
+      'Pembayaran mudah via BRI (BRImo), Mandiri (Livin\'), QRIS, DANA, GoPay, ShopeePay & SakuKu'
+    ];
+
+    const MENU_CATEGORIES = [
+      'Semua',
+      'Pastry & Croissant',
+      'Bread & Toast',
+      'Cakes & Tarts',
+      'Cookies & Biscuits',
+      'Pudding & Donuts',
+      'Specialty Beverages'
+    ];
+
+    // Streamlined 8-item core menu with updated Garlic Cheese Toast photo
+    const MENU_ITEMS = [
+      {
+        id: 'butter-croissant',
+        name: 'Butter Croissant',
+        category: 'Pastry & Croissant',
+        price: 18000,
+        tag: 'Signature',
+        desc: 'Lapisan renyah keemasan dengan aroma mentega harum dan tekstur bersarang lembut di dalam.',
+        img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'pain-au-chocolat',
+        name: 'Pain au Chocolat',
+        category: 'Pastry & Croissant',
+        price: 20000,
+        tag: 'Favorit',
+        desc: 'Adonan pastry berlapis yang renyah berpadu isian cokelat pekat yang lumer saat hangat.',
+        img: 'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'garlic-cheese-toast',
+        name: 'Garlic Cheese Toast',
+        category: 'Bread & Toast',
+        price: 19000,
+        tag: 'Gurih',
+        desc: 'Roti panggang tebal dengan olesan bawang putih harum, keju gurih, dan aroma panggang yang menggugah.',
+        img: 'https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'black-forest-cake',
+        name: 'Black Forest Slice',
+        category: 'Cakes & Tarts',
+        price: 26000,
+        tag: 'Klasik',
+        desc: 'Spons cokelat lembut berlapis krim dan sentuhan rasa ceri-cokelat yang seimbang dan tidak enek.',
+        img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'choco-chunk-cookies',
+        name: 'Choco Chunk Cookies (3 pcs)',
+        category: 'Cookies & Biscuits',
+        price: 22000,
+        tag: 'Camilan',
+        desc: 'Cookies dengan tepi renyah, bagian tengah chewy, dan potongan cokelat di setiap gigitan.',
+        img: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'caramel-donuts',
+        name: 'Glazed Caramel Donuts (2 pcs)',
+        category: 'Pudding & Donuts',
+        price: 18000,
+        tag: 'Empuk',
+        desc: 'Donat empuk ringan dengan glaze karamel manis gurih yang pas untuk teman minum teh atau kopi.',
+        img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'pumpkin-coconut-pudding',
+        name: 'Pumpkin Pudding & Coconut Vla',
+        category: 'Pudding & Donuts',
+        price: 17000,
+        tag: 'Musiman',
+        desc: 'Puding labu lembut dengan siraman vla santan gurih yang menenangkan dan menyegarkan.',
+        img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'avocado-mint-cold-brew-shake',
+        name: 'Avocado Mint Cold Brew Shake',
+        category: 'Specialty Beverages',
+        price: 23000,
+        tag: 'Signature Drink',
+        desc: 'Perpaduan alpukat lembut, kesegaran mint tipis, dan cold brew kopi yang creamy dan unik.',
+        img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    const SOLO_RAYA_ZONES = [
+      { id: 'grogol-manang-babad', label: 'Grogol / Manang / Babad (Sekitar Dapur)', fee: 3000 },
+      { id: 'sukoharjo-kota', label: 'Sukoharjo Kota & Sekitarnya', fee: 6000 },
+      { id: 'solo-kota', label: 'Solo Kota (Surakarta)', fee: 8000 },
+      { id: 'karanganyar', label: 'Karanganyar / Colomadu / Palur', fee: 12000 },
+      { id: 'boyolali-klaten', label: 'Boyolali / Klaten (Area Terjangkau)', fee: 15000 },
+      { id: 'pickup-dapur', label: 'Ambil Langsung / Pickup di Dapur', fee: 0 }
+    ];
+
+    const ARTICLES = [
+      {
+        id: 'rahasia-croissant',
+        tabLabel: 'Rahasia Croissant Berlapis',
+        badge: 'Tips & Edukasi Pastry',
+        title: 'Rahasia Kelezatan Croissant & Pastry Renyah Berlapis Khas Queenaell Bakery',
+        lead: 'Pernahkah Anda bertanya mengapa croissant dan pastry berlapis yang baik bisa terasa renyah halus di luar, namun tetap empuk, bersarang, dan harum mentega di bagian dalam?',
+        points: [
+          {
+            heading: '1. Laminasi Dingin yang Terukur',
+            body: 'Adonan dan lapisan lemak dijaga agar tetap lentur serta bersuhu sejuk saat dilipat bertahap. Suhu yang tepat mencegah mentega meresap terlalu dini sehingga setiap lapisan dapat mengembang terpisah.'
+          },
+          {
+            heading: '2. Fermentasi (Proofing) Seimbang',
+            body: 'Waktu istirahat dan kelembapan adonan diatur agar ragi membentuk rongga udara halus yang ringan, bukan adonan yang padat atau terlalu asam.'
+          },
+          {
+            heading: '3. Kematangan Panggang & Aroma',
+            body: 'Pemanggangan di suhu yang pas menghasilkan warna keemasan merata dengan kerak tipis renyah dan aroma panggang yang hangat.'
+          },
+          {
+            heading: '4. Cara Menghangatkan Kembali',
+            body: 'Jika tidak langsung disantap, hangatkan sebentar di air fryer atau oven sekitar 2–4 menit pada suhu rendah agar kerenyahan kulit luarnya kembali optimal.'
+          }
+        ]
+      },
+      {
+        id: 'penyimpanan-penyajian',
+        tabLabel: 'Simpan & Hangatkan',
+        badge: 'Panduan Penyajian',
+        title: 'Cara Menyimpan Pastry, Roti & Kue Agar Tetap Nikmat di Rumah',
+        lead: 'Setiap jenis produk bakery memiliki karakter tekstur berbeda. Penanganan yang tepat menjaga kualitas rasa sejak diterima hingga disantap.',
+        points: [
+          {
+            heading: 'Pastry & Croissant',
+            body: 'Simpan dalam wadah tertutup di suhu ruang untuk konsumsi hari yang sama, atau simpan di kulkas dan hangatkan sebentar sebelum disajikan.'
+          },
+          {
+            heading: 'Roti & Garlic Cheese Toast',
+            body: 'Tutup rapat agar tidak cepat kering. Untuk Garlic Cheese Toast, panggang ulang singkat agar keju dan bagian pinggirnya kembali hangat.'
+          },
+          {
+            heading: 'Cake & Pudding Dingin',
+            body: 'Simpan di chiller/kulkas dalam wadah tertutup dan keluarkan beberapa menit sebelum dinikmati agar teksturnya paling pas.'
+          },
+          {
+            heading: 'Minuman Pendamping',
+            body: 'Aduk merata sebelum diminum agar lapisan kopi, susu, atau bahan segar tercampur seimbang.'
+          }
+        ]
+      }
+    ];
+
+    const TOTAL_SLIDES = 5;
+    let activeSlideIndex = 0;
+    let activeCategory = 'Semua';
+    let searchKeyword = '';
+    let activeArticleId = ARTICLES[0].id;
+    let selectedZone = SOLO_RAYA_ZONES[0].id;
+    let cartItems = [];
+    let promoIndex = 0;
+
+    /**
+     * Format numeric values as Indonesian Rupiah strings.
+     */
+    function formatIDR(amount) {
+      return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
+    }
+
+    /**
+     * Display a temporary floating notification banner.
+     */
+    function showToast(message) {
+      const toast = document.getElementById('qbToast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__qbToastTimer);
+      window.__qbToastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-2');
+      }, 2200);
+    }
+
+    /**
+     * Clone the reusable commercial footer into every horizontal slide.
+     */
+    function mountFooters() {
+      try {
+        const tpl = document.getElementById('busyFooterTemplate');
+        if (!tpl) return;
+        document.querySelectorAll('.qb-footer-slot').forEach((slot) => {
+          slot.innerHTML = '';
+          slot.appendChild(tpl.content.cloneNode(true));
+        });
+      } catch (err) {
+        console.error('Failed to mount footers:', err);
+      }
+    }
+
+    /**
+     * Cycle announcement messages in the top header strip.
+     */
+    function startPromoTicker() {
+      const el = document.getElementById('promoBannerText');
+      if (!el) return;
+      setInterval(() => {
+        promoIndex = (promoIndex + 1) % PROMO_MESSAGES.length;
+        el.textContent = PROMO_MESSAGES[promoIndex];
+      }, 4500);
+    }
+
+    /**
+     * Synchronize horizontal track transform, tabs, dots, arrows, and scroll positions.
+     */
+    function updateSlideState() {
+      const track = document.getElementById('qbSlidesTrack');
+      if (track) {
+        track.style.transform = `translateX(-${activeSlideIndex * 20}%)`;
+      }
+
+      document.querySelectorAll('.qb-tab').forEach((tab) => {
+        const idx = Number(tab.getAttribute('data-slide-tab'));
+        const active = idx === activeSlideIndex;
+        tab.classList.toggle('bg-caramel', active);
+        tab.classList.toggle('text-cream', active);
+        tab.classList.toggle('shadow-sm', active);
+        tab.classList.toggle('text-cocoa', !active);
+      });
+
+      document.querySelectorAll('.qb-dot').forEach((dot) => {
+        const idx = Number(dot.getAttribute('data-slide-dot'));
+        const active = idx === activeSlideIndex;
+        dot.classList.toggle('w-5', active);
+        dot.classList.toggle('bg-caramel', active);
+        dot.classList.toggle('w-2', !active);
+        dot.classList.toggle('bg-cream/35', !active);
+      });
+
+      const prevBtn = document.getElementById('prevSlideArrow');
+      const nextBtn = document.getElementById('nextSlideArrow');
+      if (prevBtn) prevBtn.disabled = activeSlideIndex === 0;
+      if (nextBtn) nextBtn.disabled = activeSlideIndex === TOTAL_SLIDES - 1;
+
+      const currentSection = document.getElementById(`slide-${activeSlideIndex}`);
+      if (currentSection) {
+        currentSection.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= TOTAL_SLIDES) index = TOTAL_SLIDES - 1;
+      activeSlideIndex = index;
+      updateSlideState();
+    }
+
+    function nextSlide() {
+      if (activeSlideIndex < TOTAL_SLIDES - 1) goToSlide(activeSlideIndex + 1);
+    }
+
+    function prevSlide() {
+      if (activeSlideIndex > 0) goToSlide(activeSlideIndex - 1);
+    }
+
+    function quickJumpCategory(cat) {
+      activeCategory = cat;
+      renderCategoryFilterBar();
+      renderProductCatalog();
+      goToSlide(2);
+    }
+
+    function handleHeaderSearch(val) {
+      searchKeyword = val.trim().toLowerCase();
+      const catSearch = document.getElementById('catalogSearchInput');
+      if (catSearch && catSearch.value !== val) catSearch.value = val;
+      renderProductCatalog();
+      if (searchKeyword.length > 0 && activeSlideIndex !== 2) {
+        goToSlide(2);
+      }
+    }
+
+    function handleCatalogSearch(val) {
+      searchKeyword = val.trim().toLowerCase();
+      const hdrSearch = document.getElementById('headerSearchInput');
+      if (hdrSearch && hdrSearch.value !== val) hdrSearch.value = val;
+      renderProductCatalog();
+    }
+
+    // Keyboard shortcuts for slide navigation and closing cart drawer
+    document.addEventListener('keydown', (event) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (event.key === 'ArrowRight') nextSlide();
+      if (event.key === 'ArrowLeft') prevSlide();
+      if (event.key === 'Escape') closeCart();
+    });
+
+    // Touch swipe gesture support for horizontal slide navigation
+    (function initSwipeGestures() {
+      const viewport = document.getElementById('qbViewport');
+      if (!viewport) return;
+      let startX = 0;
+      let startY = 0;
+
+      viewport.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          if (dx < 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+    })();
+
+    /**
+     * Render featured products on the Home slide.
+     */
+    function renderHomeFeatured() {
+      const grid = document.getElementById('homeFeaturedGrid');
+      if (!grid) return;
+      const featuredIds = ['butter-croissant', 'garlic-cheese-toast', 'black-forest-cake', 'avocado-mint-cold-brew-shake'];
+      const items = MENU_ITEMS.filter((m) => featuredIds.includes(m.id));
+      grid.innerHTML = items.map((item) => `
+        <div class="rounded-2xl border border-pastry/10 bg-cream/60 p-3.5 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img
+              src="${item.img}"
+              alt="${item.name}"
+              class="w-16 h-16 rounded-xl object-cover shrink-0 bg-sand"
+              onerror="this.style.display='none';"
+            />
+            <div class="min-w-0">
+              <div class="font-serif font-bold text-sm text-pastry truncate">${item.name}</div>
+              <div class="text-[11px] text-cocoa truncate">${item.category}</div>
+              <div class="text-xs font-extrabold text-caramelDeep mt-0.5">${formatIDR(item.price)}</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="addToCart('${item.id}')"
+            class="w-full py-1.5 rounded-xl bg-caramel hover:bg-caramelDeep text-cream text-xs font-bold transition"
+          >
+            + Tambah ke Keranjang
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderCategoryFilterBar() {
+      const bar = document.getElementById('categoryFilterBar');
+      if (!bar) return;
+      bar.innerHTML = MENU_CATEGORIES.map((cat) => {
+        const isSelected = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            onclick="selectMenuCategory('${cat.replace(/'/g, "\\'")}')"
+            class="px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition border ${
+              isSelected
+                ? 'bg-pastry text-cream border-pastry shadow-sm'
+                : 'bg-white text-cocoa border-pastry/15 hover:bg-sand hover:text-pastry'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMenuCategory(cat) {
+      activeCategory = cat;
+      renderCategoryFilterBar();
+      renderProductCatalog();
+    }
+
+    function getCartItemQty(id) {
+      const item = cartItems.find((entry) => entry.id === id);
+      return item ? item.qty : 0;
+    }
+
+    /**
+     * Render filtered and searched menu cards on the Product slide.
+     */
+    function renderProductCatalog() {
+      const grid = document.getElementById('productCatalogGrid');
+      if (!grid) return;
+
+      const list = MENU_ITEMS.filter((item) => {
+        const matchCat = activeCategory === 'Semua' || item.category === activeCategory;
+        const matchSearch = !searchKeyword
+          || item.name.toLowerCase().includes(searchKeyword)
+          || item.category.toLowerCase().includes(searchKeyword)
+          || item.desc.toLowerCase().includes(searchKeyword);
+        return matchCat && matchSearch;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-8 border border-pastry/12 text-center space-y-2">
+            <div class="font-serif font-bold text-lg text-pastry">Menu Tidak Ditemukan</div>
+            <p class="text-xs text-cocoa">Coba kata kunci lain atau pilih kategori "Semua".</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map((item) => {
+        const qty = getCartItemQty(item.id);
+        return `
+          <article class="bg-white rounded-3xl overflow-hidden border border-pastry/12 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[4/3] bg-sand overflow-hidden">
+                <img
+                  src="${item.img}"
+                  alt="${item.name}"
+                  class="w-full h-full object-cover transition duration-300 hover:scale-105"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden w-full h-full items-center justify-center bg-sand p-4">
+                  <svg viewBox="0 0 220 140" class="w-40 h-28" fill="none" aria-hidden="true">
+                    <rect width="220" height="140" rx="16" fill="#F1E6D6" />
+                    <circle cx="110" cy="60" r="28" fill="#C87D32" opacity="0.22" />
+                    <text x="110" y="65" text-anchor="middle" fill="#2B1B12" font-size="12" font-weight="700">Queenaell</text>
+                    <text x="110" y="106" text-anchor="middle" fill="#4E372A" font-size="10" font-weight="600">${item.name}</text>
+                  </svg>
+                </div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-pastry/90 text-cream text-[11px] font-bold">
+                  ${item.tag}
+                </span>
+              </div>
+
+              <div class="p-4 sm:p-5 space-y-1.5">
+                <div class="text-[11px] font-extrabold uppercase tracking-wide text-caramelDeep">${item.category}</div>
+                <h3 class="font-serif font-bold text-lg text-pastry leading-snug">${item.name}</h3>
+                <p class="text-xs text-cocoa leading-relaxed">${item.desc}</p>
+              </div>
+            </div>
+
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2.5 flex items-center justify-between gap-2 border-t border-pastry/8">
+              <div class="font-extrabold text-sm sm:text-base text-pastry">${formatIDR(item.price)}</div>
+
+              ${
+                qty === 0
+                  ? `<button
+                      type="button"
+                      onclick="addToCart('${item.id}')"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-caramel hover:bg-caramelDeep text-cream text-xs font-extrabold shadow-sm transition"
+                    >
+                      <span class="text-sm leading-none">+</span>
+                      <span>Tambah</span>
+                    </button>`
+                  : `<div class="inline-flex items-center gap-1 bg-sand rounded-xl p-1 border border-caramel/25">
+                      <button
+                        type="button"
+                        onclick="setCartQty('${item.id}', ${qty - 1})"
+                        aria-label="Kurangi ${item.name}"
+                        class="w-7 h-7 rounded-lg bg-white hover:bg-cream text-pastry font-bold text-sm flex items-center justify-center shadow-sm"
+                      >&minus;</button>
+                      <span class="px-2 text-xs font-extrabold text-pastry min-w-[1.4rem] text-center">${qty}</span>
+                      <button
+                        type="button"
+                        onclick="setCartQty('${item.id}', ${qty + 1})"
+                        aria-label="Tambah ${item.name}"
+                        class="w-7 h-7 rounded-lg bg-caramel hover:bg-caramelDeep text-cream font-bold text-sm flex items-center justify-center shadow-sm"
+                      >+</button>
+                    </div>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addToCart(productId) {
+      const product = MENU_ITEMS.find((p) => p.id === productId);
+      if (!product) return;
+      const existing = cartItems.find((entry) => entry.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cartItems.push({ ...product, qty: 1 });
+      }
+      renderProductCatalog();
+      renderCartDrawer();
+      showToast(`+1 ${product.name} masuk keranjang`);
+    }
+
+    function setCartQty(productId, nextQty) {
+      if (nextQty <= 0) {
+        cartItems = cartItems.filter((entry) => entry.id !== productId);
+      } else {
+        const entry = cartItems.find((i) => i.id === productId);
+        if (entry) entry.qty = nextQty;
+      }
+      renderProductCatalog();
+      renderCartDrawer();
+    }
+
+    function clearAllCartItems() {
+      cartItems = [];
+      renderProductCatalog();
+      renderCartDrawer();
+      showToast('Keranjang telah dikosongkan');
+    }
+
+    /**
+     * Calculate Solo Raya delivery fee with Rp 3,000 discount for subtotals >= Rp 150,000.
+     */
+    function computeShippingFee(subtotal, zoneId = selectedZone) {
+      if (subtotal <= 0) return 0;
+      const zone = SOLO_RAYA_ZONES.find((z) => z.id === zoneId) || SOLO_RAYA_ZONES[0];
+      if (zone.fee === 0) return 0;
+      const promoCut = subtotal >= 150000 ? 3000 : 0;
+      return Math.max(0, zone.fee - promoCut);
+    }
+
+    function initShippingControls() {
+      const calcSelect = document.getElementById('shippingZoneSelect');
+      const cartSelect = document.getElementById('cartShippingZone');
+
+      const optionsMarkup = SOLO_RAYA_ZONES.map(
+        (z) => `<option value="${z.id}">${z.label} (${z.fee === 0 ? 'Gratis' : formatIDR(z.fee)})</option>`
+      ).join('');
+
+      if (calcSelect) {
+        calcSelect.innerHTML = optionsMarkup;
+        calcSelect.value = selectedZone;
+      }
+      if (cartSelect) {
+        cartSelect.innerHTML = optionsMarkup;
+        cartSelect.value = selectedZone;
+      }
+      syncShippingCalculator();
+    }
+
+    function syncShippingCalculator() {
+      const zoneSelect = document.getElementById('shippingZoneSelect');
+      const subtotalInput = document.getElementById('shippingSubtotalInput');
+      const summaryBox = document.getElementById('shippingCalcSummary');
+      if (!zoneSelect || !subtotalInput || !summaryBox) return;
+
+      const zoneId = zoneSelect.value;
+      const subtotal = Math.max(0, Number(subtotalInput.value || 0));
+      const zone = SOLO_RAYA_ZONES.find((z) => z.id === zoneId) || SOLO_RAYA_ZONES[0];
+      const shippingFee = computeShippingFee(subtotal, zoneId);
+      const promoActive = subtotal >= 150000 && zone.fee > 0;
+
+      summaryBox.innerHTML = `
+        <div class="flex justify-between items-center gap-2">
+          <span class="text-cocoa">Area Tujuan:</span>
+          <span class="font-bold text-pastry text-right">${zone.label}</span>
+        </div>
+        <div class="flex justify-between items-center gap-2">
+          <span class="text-cocoa">Estimasi Ongkir:</span>
+          <span class="font-extrabold text-caramelDeep text-base">${formatIDR(shippingFee)}</span>
+        </div>
+        <div class="flex justify-between items-center gap-2 border-t border-pastry/10 pt-2">
+          <span class="font-bold text-pastry">Perkiraan Total:</span>
+          <span class="font-extrabold text-pastry text-base">${formatIDR(subtotal + shippingFee)}</span>
+        </div>
+        <p class="text-[11px] text-cocoa pt-0.5">
+          ${
+            promoActive
+              ? 'Potongan ongkir Rp 3.000 aktif karena subtotal >= Rp 150.000.'
+              : 'Subtotal mulai Rp 150.000 mendapat potongan ongkir Rp 3.000 (kecuali pickup).'
+          }
+        </p>
+      `;
+    }
+
+    function applyShippingZoneToCart() {
+      const zoneSelect = document.getElementById('shippingZoneSelect');
+      if (!zoneSelect) return;
+      selectedZone = zoneSelect.value;
+      const cartSelect = document.getElementById('cartShippingZone');
+      if (cartSelect) cartSelect.value = selectedZone;
+      renderCartDrawer();
+      openCart();
+      showToast('Zona ongkir diterapkan ke keranjang');
+    }
+
+    function onCartShippingZoneChange(zoneId) {
+      selectedZone = zoneId;
+      const zoneSelect = document.getElementById('shippingZoneSelect');
+      if (zoneSelect) zoneSelect.value = zoneId;
+      syncShippingCalculator();
+      renderCartDrawer();
+    }
+
+    function renderArticlesSection() {
+      const tabsEl = document.getElementById('articleTopicTabs');
+      const contentEl = document.getElementById('articleReaderContent');
+      if (!tabsEl || !contentEl) return;
+
+      tabsEl.innerHTML = ARTICLES.map((art) => {
+        const active = art.id === activeArticleId;
+        return `
+          <button
+            type="button"
+            onclick="selectArticleTopic('${art.id}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition border ${
+              active
+                ? 'bg-pastry text-cream border-pastry'
+                : 'bg-cream text-cocoa border-pastry/15 hover:bg-sand'
+            }"
+          >
+            ${art.tabLabel}
+          </button>
+        `;
+      }).join('');
+
+      const current = ARTICLES.find((a) => a.id === activeArticleId) || ARTICLES[0];
+      contentEl.innerHTML = `
+        <div class="text-xs font-bold text-caramelDeep">${current.badge} &bull; Queenaell Bakery</div>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-pastry leading-snug">${current.title}</h3>
+        <p class="text-sm sm:text-base text-cocoa leading-relaxed">${current.lead}</p>
+        <div class="grid sm:grid-cols-2 gap-4 pt-1">
+          ${current.points.map((pt) => `
+            <div class="rounded-2xl bg-cream p-4 border border-pastry/12 space-y-1">
+              <h4 class="font-serif font-bold text-base text-pastry">${pt.heading}</h4>
+              <p class="text-xs sm:text-sm text-cocoa leading-relaxed">${pt.body}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectArticleTopic(id) {
+      activeArticleId = id;
+      renderArticlesSection();
+    }
+
+    /**
+     * Refresh cart counters, item list, subtotal, shipping fee, and grand total.
+     */
+    function renderCartDrawer() {
+      const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shippingFee = computeShippingFee(subtotal, selectedZone);
+      const grandTotal = subtotal + shippingFee;
+
+      const headerBadge = document.getElementById('headerCartCount');
+      const headerTotal = document.getElementById('headerCartTotal');
+      const catalogBadge = document.getElementById('catalogCartBadge');
+      const floatCount = document.getElementById('floatingCartCount');
+      const floatSubtotal = document.getElementById('floatingCartSubtotal');
+
+      if (headerBadge) headerBadge.textContent = String(totalQty);
+      if (headerTotal) headerTotal.textContent = formatIDR(subtotal);
+      if (catalogBadge) catalogBadge.textContent = String(totalQty);
+      if (floatCount) floatCount.textContent = String(totalQty);
+      if (floatSubtotal) floatSubtotal.textContent = formatIDR(subtotal);
+
+      const itemsContainer = document.getElementById('cartDrawerItems');
+      if (itemsContainer) {
+        if (cartItems.length === 0) {
+          itemsContainer.innerHTML = `
+            <div class="text-center py-12 px-4 space-y-3 bg-white rounded-2xl border border-pastry/12">
+              <div class="font-serif font-bold text-base text-pastry">Keranjang Masih Kosong</div>
+              <p class="text-xs text-cocoa">Tambahkan menu favorit Anda dengan tombol + Tambah pada halaman Product.</p>
+              <button
+                type="button"
+                onclick="closeCart(); goToSlide(2);"
+                class="px-4 py-2 rounded-xl bg-caramel hover:bg-caramelDeep text-cream text-xs font-bold transition"
+              >
+                + Buka Katalog Menu
+              </button>
+            </div>
+          `;
+        } else {
+          itemsContainer.innerHTML = cartItems.map((item) => `
+            <div class="bg-white rounded-2xl p-3.5 border border-pastry/12 flex items-center justify-between gap-3 shadow-soft">
+              <div class="min-w-0">
+                <div class="font-serif font-bold text-sm text-pastry truncate">${item.name}</div>
+                <div class="text-[11px] text-cocoa">${formatIDR(item.price)} &times; ${item.qty}</div>
+                <div class="text-xs font-extrabold text-caramelDeep mt-0.5">${formatIDR(item.price * item.qty)}</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onclick="setCartQty('${item.id}', ${item.qty - 1})"
+                  class="w-7 h-7 rounded-lg bg-sand hover:bg-sand/80 text-pastry font-bold text-sm"
+                >&minus;</button>
+                <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+                <button
+                  type="button"
+                  onclick="setCartQty('${item.id}', ${item.qty + 1})"
+                  class="w-7 h-7 rounded-lg bg-caramel hover:bg-caramelDeep text-cream font-bold text-sm"
+                >+</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      const subText = document.getElementById('cartSubtotalText');
+      const shipText = document.getElementById('cartShippingText');
+      const totalText = document.getElementById('cartGrandTotalText');
+      if (subText) subText.textContent = formatIDR(subtotal);
+      if (shipText) shipText.textContent = formatIDR(shippingFee);
+      if (totalText) totalText.textContent = formatIDR(grandTotal);
+    }
+
+    function openCart() {
+      document.getElementById('cartBackdrop')?.classList.add('open');
+      document.getElementById('cartDrawer')?.classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('cartBackdrop')?.classList.remove('open');
+      document.getElementById('cartDrawer')?.classList.remove('open');
+    }
+
+    /**
+     * Format cart items, delivery zone, and payment method into a WhatsApp order link.
+     */
+    function sendOrderToWhatsApp() {
+      if (cartItems.length === 0) {
+        showToast('Tambahkan minimal 1 menu ke keranjang terlebih dahulu');
+        return;
+      }
+
+      const customerName = (document.getElementById('cartCustomerName')?.value || '').trim();
+      const customerNote = (document.getElementById('cartCustomerNote')?.value || '').trim();
+      const paymentMethod = document.getElementById('cartPaymentMethod')?.value || 'QRIS';
+      const zone = SOLO_RAYA_ZONES.find((z) => z.id === selectedZone) || SOLO_RAYA_ZONES[0];
+      const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shippingFee = computeShippingFee(subtotal, selectedZone);
+      const grandTotal = subtotal + shippingFee;
+
+      const lines = [
+        'Halo Queenaell Bakery (QueenEats Bakery), saya ingin memesan:',
+        ''
+      ];
+
+      if (customerName) lines.push(`Nama: ${customerName}`);
+      lines.push(`Area Solo Raya: ${zone.label}`);
+      lines.push(`Metode Bayar: ${paymentMethod}`);
+      lines.push('');
+      lines.push('Pesanan:');
+      cartItems.forEach((item, index) => {
+        lines.push(`${index + 1}. ${item.name} (${item.qty}x) = ${formatIDR(item.price * item.qty)}`);
+      });
+
+      lines.push('');
+      lines.push(`Subtotal: ${formatIDR(subtotal)}`);
+      lines.push(`Estimasi Ongkir: ${formatIDR(shippingFee)}`);
+      lines.push(`Total Perkiraan: ${formatIDR(grandTotal)}`);
+
+      if (customerNote) {
+        lines.push('');
+        lines.push(`Alamat / Catatan: ${customerNote}`);
+      }
+
+      const waUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function sendFooterQuickInquiry(btnEl) {
+      const card = btnEl.closest('div').parentElement;
+      const input = card ? card.querySelector('.qb-quick-inquiry') : null;
+      const note = input ? input.value.trim() : '';
+      const text = note
+        ? `Halo Queenaell Bakery (QueenEats), info / pesanan: ${note}`
+        : 'Halo Queenaell Bakery (QueenEats), saya ingin tanya menu & jadwal pengiriman Solo Raya.';
+      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Initialize UI on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        mountFooters();
+        startPromoTicker();
+        renderHomeFeatured();
+        renderCategoryFilterBar();
+        renderProductCatalog();
+        initShippingControls();
+        renderArticlesSection();
+        renderCartDrawer();
+        updateSlideState();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>

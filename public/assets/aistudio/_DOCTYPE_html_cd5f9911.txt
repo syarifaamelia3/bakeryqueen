@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queenaell Bakery | Full Page Showcase</title>
+  <style>
+    :root {
+      --bg: #fdf8f3;
+      --surface: #ffffff;
+      --surface-soft: #f7ede2;
+      --text: #2c1d14;
+      --muted: #6f5848;
+      --primary: #a85c28;
+      --primary-hover: #8b491d;
+      --border: #e8d5c2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--primary);
+    }
+
+    .btn-order {
+      background-color: var(--primary);
+      color: #ffffff !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-order:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 24px;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--surface-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Video Section */
+    .video-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(44, 29, 20, 0.06);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #19100b;
+    }
+
+    .video-frame video,
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-meta {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .video-meta h2 {
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    .video-meta p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Info Strip */
+    .highlights {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .highlight-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .highlight-item h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .highlight-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header id="top">
+    <div class="header-inner">
+      <a href="#top" class="logo">Queenaell Bakery</a>
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <a href="#video-section">Video</a>
+        <a href="#highlights">Keunggulan</a>
+        <a href="#footer">Kontak</a>
+        <a href="https://sites.google.com/view/queenaellbakeryofficialwebsite" target="_blank" rel="noopener" class="btn-order">Kunjungi Situs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">FRESHLY BAKED DAILY</span>
+      <h1>Hangat dari Oven untuk Hari Spesialmu</h1>
+      <p>Intip proses pembuatan, tekstur lembut, dan ragam kreasi panggang pilihan dari Queenaell Bakery.</p>
+    </section>
+
+    <section id="video-section" class="video-card" aria-label="Showcase Video">
+      <div class="video-frame">
+        <!-- Ganti URL_VIDEO_MP4.mp4 dengan tautan file video .mp4 kamu -->
+        <video controls muted playsinline preload="metadata">
+          <source src="https://example.com/URL_VIDEO_MP4.mp4" type="video/mp4" />
+          Browser Anda tidak mendukung pemutaran video HTML5.
+        </video>
+
+        <!-- Jika memakai video YouTube, hapus tag <video> di atas dan pakai <iframe> ini:
+        <iframe
+          src="https://www.youtube.com/embed/ID_VIDEO_YOUTUBE"
+          title="Video Queenaell Bakery"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+        -->
+      </div>
+
+      <div class="video-meta">
+        <div>
+          <h2>Cuplikan Dapur &amp; Produk Pilihan</h2>
+          <p>Dibuat dengan bahan terpilih untuk menjaga cita rasa dan kesegaran setiap pesanan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights" class="highlights" aria-label="Keunggulan">
+      <div class="highlight-item">
+        <h3>Dipanggang Segar</h3>
+        <p>Diproses sesuai jadwal produksi agar kualitas aroma dan tekstur tetap maksimal saat sampai di tanganmu.</p>
+      </div>
+      <div class="highlight-item">
+        <h3>Varian Lengkap</h3>
+        <p>Pilihan kue, roti, camilan manis, dan sajian spesial untuk menemani waktu santai maupun acara.</p>
+      </div>
+      <div class="highlight-item">
+        <h3>Pemesanan Praktis</h3>
+        <p>Terhubung langsung dengan halaman utama situs untuk melihat katalog dan informasi pemesanan terbaru.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Queenaell Bakery. Hak cipta dilindungi undang-undang.</p>
+      <div class="footer-links">
+        <a href="#top">Ke Atas</a>
+        <a href="#video-section">Video</a>
+        <a href="https://sites.google.com/view/queenaellbakeryofficialwebsite" target="_blank" rel="noopener">Halaman Utama</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

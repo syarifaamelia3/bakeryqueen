@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 
-const DEFAULT_VIDEO_SRC = '/videos/queenaell-bakery-showcase.mp4';
+const DEFAULT_VIDEO_SRC = '/assets/aistudio/queenaell-bakery-showcase_9873e386.mp4';
 const DEFAULT_POSTER_SRC = '/videos/queenaell-video-poster.jpg';
 
 export function HomeVideoSection() {
